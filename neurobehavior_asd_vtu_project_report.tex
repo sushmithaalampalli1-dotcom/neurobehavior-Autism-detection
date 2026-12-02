@@ -220,64 +220,36 @@ XAI & Explainable Artificial Intelligence \\
 % =========================================================================
 \chapter{INTRODUCTION}
 
-Autism Spectrum Disorder (ASD) is a complex neurodevelopmental condition characterized by persistent differences in social communication, reciprocal social interaction, sensory processing, and restricted, repetitive patterns of behavior or interests \cite{american2022dsm5}. Globally, epidemiological surveillance by the Centers for Disease Control and Prevention (CDC) indicates that ASD affects approximately 1 in 36 children, making early identification a major public health priority \cite{maenner2023prevalence}. Because early brain development exhibits high neuroplasticity during the first three to four years of life, timely behavioral, speech, and occupational therapies can dramatically improve cognitive outcomes, communication abilities, and lifelong independence \cite{dawson2010randomized}.
+Autism Spectrum Disorder (ASD) is a complex neurodevelopmental condition characterized by difficulties in social communication, restricted interests, and repetitive behaviors, typically identified during early childhood \cite{namitha2026}. However, conventional diagnostic methods for ASD often involve lengthy clinical assessments, specialized medical expertise, and high costs, which limit their accessibility—especially in rural and low-resource settings \cite{hasan2025}.
 
-Despite the critical importance of early intervention, formal clinical identification remains slow and resource-constrained. Current diagnostic workflows rely heavily on observational instruments such as the Autism Diagnostic Observation Schedule, Second Edition (ADOS-2) and the Autism Diagnostic Interview--Revised (ADI-R), which demand 2 to 4 hours of intensive assessment by scarce developmental pediatricians, child psychiatrists, and clinical psychologists \cite{lord2000autism}. Consequently, families—particularly in semi-urban and rural regions—frequently endure diagnostic waitlists spanning 18 to 36 months.
+To address these challenges, this project implements an intelligent system titled \textbf{``NeuroBehavior-ASD: Deep Learning-Based Autism Detection Using Brain Imaging Biomarkers and Behavioral Features with Personalized Support System.''} The system adopts structural brain image analysis (MRI data) alongside independent behavioral questionnaire responses (the 10-item Indian Autism Screening Questionnaire, IASQ). Combining brain imaging biomarkers with behavioral features enhances the accuracy and reliability of ASD screening compared to traditional single-modality systems \cite{ahmed2025}.
 
-The project \textbf{NeuroBehavior-ASD} addresses this gap by combining deep learning-based brain MRI analysis with a culturally validated behavioral questionnaire—the 10-item Indian Autism Screening Questionnaire (IASQ) \cite{mukherjee2021indian}—and location-aware healthcare support services within a unified Clinical Decision Support System (CDSS) \cite{topol2019high}. Rather than limiting usability to specialized research hardware, the system accepts diverse clinical image formats, synthesizes multi-channel 2.5D spatial representations, evaluates bilateral brain symmetry, compiles doctor-readable PDF reports, and guides caregivers to the nearest accredited diagnostic and therapy centers.
+The proposed system is designed not only to detect the presence of ASD from neuroimaging and behavioral inputs, but also to support clinical risk stratification for effective intervention planning and personalized care \cite{rathod2026}. Based on the screening findings and dual-modality concordance, the platform provides personalized, location-based recommendations tailored to the caregiver's needs and financial accessibility—showing improvements in treatment planning and healthcare access \cite{vignapiano2025}. In addition to prediction and geospatial referral, the system generates a structured, doctor-readable PDF report that presents assessment outcomes in a clear and clinically interpretable format, as explainable and transparent reporting improves clinical trust in healthcare systems \cite{anyom2025}.
 
 \section{Background and Overview}
-Modern autism screening research spans neurobiology, medical image processing, machine learning, psychometrics, and clinical decision support engineering. Structural Magnetic Resonance Imaging (sMRI) provides non-invasive, radiation-free visualization of cortical and subcortical brain anatomy. Neuroanatomical studies have reported early brain volume overgrowth \cite{courchesne2001unusual}, elevated extra-axial cerebrospinal fluid prominence \cite{shen2013early}, and altered cortical surface area hyperexpansion \cite{hazlett2017early} emerging during early infancy in individuals subsequently diagnosed with autism.
+Modern autism screening spans neuroimaging biomarker analysis, machine learning, behavioral psychometrics, and Clinical Decision Support Systems (CDSS). Structural Magnetic Resonance Imaging (sMRI) provides non-invasive, radiation-free visualization of cortical and subcortical brain morphology. However, translating MRI deep learning models into clinic-ready software poses significant engineering challenges: full 3D convolutional neural networks demand heavy GPU memory and crash on standard desktop hardware, whereas raw single-slice 2D models discard subtle edge boundaries and subcortical contrast.
 
-However, translating MRI research algorithms calibrated on multi-site consortia such as the Autism Brain Imaging Data Exchange (ABIDE) \cite{dimartino2014autism} into practical clinical software presents significant technical obstacles. Full 3D convolutional neural networks (3D-CNNs) demand substantial GPU memory and large parameter budgets, often overfitting on clinical cohorts while crashing on standard hospital desktop hardware. Conversely, standard single-slice 2D models discard crucial tissue boundaries and internal contrast variations. In \textbf{NeuroBehavior-ASD}, we bridge this divide using a lightweight \textbf{2.5D spatial tensor formulation} coupled with depthwise separable MobileNetV2 representations, custom convolutional features, and hemispheric asymmetry metrics, paired alongside an independent behavioral intake module.
-
-\section{Importance of Early ASD Identification}
-Early childhood—particularly between 12 and 48 months of age—represents the period of maximum synaptic plasticity in the human brain. Structured early intervention programs (such as the Early Start Denver Model or targeted speech-language therapy) yield substantial gains in expressive vocabulary, adaptive daily living skills, and social engagement compared to diagnoses delayed until school entry.
-
-Early screening tools do not aim to replace comprehensive multidisciplinary clinical diagnosis. Instead, they act as rapid triage mechanisms that flag high-risk children early, allowing primary care pediatricians to prioritize specialist referrals and initiate supportive developmental therapies without unnecessary multi-year delays.
-
-\section{Delays in Traditional Behavioral Diagnosis}
-Traditional ASD diagnosis relies almost exclusively on subjective behavioral observation and lengthy caregiver interviews. Several systemic factors exacerbate diagnostic delays:
-\begin{itemize}
-    \item \textbf{Specialist Scarcity:} Certified developmental neurologists and child psychiatrists are heavily concentrated in metropolitan tertiary centers, leaving district hospitals understaffed.
-    \item \textbf{Time-Intensive Protocols:} Gold-standard evaluations require multi-hour observation sessions across multiple visits.
-    \item \textbf{Cultural and Linguistic Barriers:} Western screening instruments often require cultural adaptation for local caregiving contexts; in India, locally validated 10-item tools such as the IASQ address this gap for community and primary care triage.
-    \item \textbf{Fragmented Care Pathways:} Even when concerns are identified, caregivers frequently lack clear documentation or geospatial guidance to locate verified rehabilitation facilities nearby.
-\end{itemize}
-
-\section{Impact on Child Neurodevelopment and Families}
-When developmental screening is delayed until ages 6 to 8, children miss crucial pre-school developmental windows. Missed early intervention increases long-term educational challenges, caregiver stress, and socio-economic burdens on families. Conversely, an accessible screening workflow that combines objective neuroimaging markers with structured parental observations empowers clinicians to act decisively during early developmental windows while reassuring families of typical trajectories when screening concordance is negative.
-
-\section{Need for an Alternative Supporting Solution}
-An artificial screening platform can never replace human empathy, clinical expertise, or multidisciplinary psychiatric diagnosis. Nevertheless, technology serves as an essential force multiplier in primary healthcare. There is a pressing need for a practical, low-cost Clinical Decision Support System (CDSS) that:
-\begin{enumerate}
-    \item Operates across standard hospital image exports and smartphone captures rather than requiring rare research formats alone.
-    \item Runs efficiently on standard CPU/cloud servers without requiring high-end GPU clusters.
-    \item Maintains strict separation between biological neuroimaging scoring and validated caregiver behavioral screening to provide transparent clinical concordance.
-    \item Delivers actionable outputs—doctor-ready PDF summaries and local clinic routing—rather than raw probability numbers.
-\end{enumerate}
+In \textbf{NeuroBehavior-ASD}, we bridge this compute-fidelity trade-off through a universal multi-format clinical ingestion engine (handling 3D NIfTI, lossless PNG, clinical JPEG, and smartphone lightbox captures) coupled with a lightweight \textbf{2.5D spatial tensor} ($224 \times 224 \times 3$), MobileNetV2 deep texture features, custom 4-stage CNN embeddings, left-vs-right brain symmetry indices, and a calibrated gradient-boosted ensemble—paired independently with the validated 10-item IASQ survey, ReportLab PDF generation, and OpenStreetMap hospital routing.
 
 \section{Problem Statement}
-Existing automated ASD classification pipelines suffer from five interconnected limitations: (1) heavy computational overhead and overfitting in 3D-CNNs; (2) spatial context and contrast loss in standard single-channel 2D slices; (3) sensitivity to scanner inhomogeneity across multi-site imaging cohorts; (4) format incompatibility with real-world clinic exports (JPEG/PNG and lightbox photographs); and (5) complete separation from behavioral questionnaires and clinical care routing. 
-
-The challenge addressed in \textbf{NeuroBehavior-ASD} is to design, train, and deploy an end-to-end screening platform that ingests diverse MRI formats into a 2.5D multi-scale ensemble achieving high multi-site generalizability without data leakage, while integrating the validated 10-item IASQ screening module, automated PDF reporting, and geodesic proximity referral within a secure web application.
+Autism Spectrum Disorder (ASD) diagnosis is often complex, time-consuming, and dependent on expert clinicians, limiting early detection and accessibility. Many AI-based systems rely on single data sources such as behavioral data or medical imaging alone, which reduces prediction accuracy \cite{agrawal2025}. Most existing solutions only detect ASD without clinically actionable risk stratification, which is essential for effective intervention planning \cite{jyoti2025}. They also lack personalized location-based recommendations such as suitable schools, therapy centers, or hospitals tailored to user needs \cite{shankari2026, munoz2026}. Additionally, these systems do not generate explainable, doctor-readable reports, limiting their clinical usability \cite{polavarapu2026}. Currently, there is no unified platform that combines multi-format neuroimaging detection, behavioral screening stratification, clinical report generation, and local support discovery in a single system \cite{mathkor2026}. Hence, a comprehensive solution is required for accurate screening detection and personalized ASD support.
 
 \section{Aim and Objectives}
-The aim of this project is to build and validate an integrated neuroimaging and behavioral decision support platform for early Autism Spectrum Disorder screening and care discovery. The specific objectives are:
+The aim of this project is to design, implement, and evaluate an integrated neuroimaging and behavioral clinical decision support platform for early Autism Spectrum Disorder screening and personalized care discovery. The core objectives are:
 \begin{enumerate}
-    \item To curate and partition multi-site ABIDE I/II structural MRI data (2,221 subjects) and a standardized pediatric 2-months JPEG cohort (250 scans) using strict subject-level, zero-leakage splits.
-    \item To develop a universal multi-format clinical ingestion engine supporting 3D NIfTI, PNG, JPEG, and smartphone lightbox captures with automated glare and perspective correction.
-    \item To synthesize a 3-channel 2.5D spatial tensor ($224 \times 224 \times 3$) fusing normalized intensity, Sobel boundary gradients, and CLAHE subcortical contrast.
-    \item To extract MobileNetV2 deep textures, 4-stage CNN latent embeddings, and bilateral hemispheric brain asymmetry indices classified through a calibrated gradient-boosted ensemble using Youden's $J$ optimization.
-    \item To implement an independent behavioral screening module based on the 10-item Indian Autism Screening Questionnaire (IASQ) with validated clinical cutoffs ($S \ge 1$ and $S \ge 2$).
-    \item To build a secure full-stack web portal (React 18 + Flask 3.1) featuring cryptographic session management, automated ReportLab clinical PDF reports, and OpenStreetMap Haversine clinic routing.
-    \item To validate all machine learning models and full-stack software workflows using held-out test partitions and automated Pytest security and integration suites.
+    \item To implement an integrated framework combining brain imaging data (structural MRI across NIfTI, PNG, JPEG, and optical captures) and behavioral questionnaire responses (10-item IASQ) to enhance ASD screening accuracy and reliability.
+    \item To develop an AI-based system for early detection and risk stratification of Autism Spectrum Disorder (ASD) into distinct clinical concordance and screening tiers (low/typical risk, mild community concern, and high-priority clinical referral) supporting mild, moderate, and urgent care planning.
+    \item To provide personalized, location-based healthcare, school, and therapy center recommendations for the patient's caretaker using geospatial proximity routing.
+    \item To generate structured, doctor-readable diagnostic PDF reports complete with patient findings, scan visualization, itemized questionnaire scores, and clinical disclaimers for effective medical assessment and decision-making.
 \end{enumerate}
 
-\section{Scope and Significance}
-The implemented scope encompasses the complete full-stack web application, the universal MRI preprocessor, the 2.5D tensor and multi-scale ensemble inference engine, the IASQ behavioral screening service, the ReportLab PDF generator, and the OpenStreetMap referral directory. All reported metrics on the 334 untouched ABIDE test subjects and 38 untouched pediatric test scans reflect strictly verified, leakage-free empirical evaluation.
+\section{Scope of the Project}
+The scope of this project focuses on developing an intelligent and user-friendly web portal for the early screening detection and personalized support of Autism Spectrum Disorder (ASD). The system integrates multiple data sources, including structural brain MRI scans (evaluated across 2,221 ABIDE I/II multi-site participants and 250 pediatric 2-months scans) and validated 10-item IASQ behavioral questionnaire responses, to improve screening reliability. Based on the screening outputs and clinical concordance, the platform recommends nearby accredited hospitals, therapy centers, and developmental clinics via OpenStreetMap.
 
-Importantly, the platform is scoped strictly as a research and clinical decision support prototype. Autonomous diagnosis without qualified clinical review, functional resting-state fMRI connectomes, and prospective hospital trials remain outside the validated current deployment and are detailed as future extensions. The significance of this work lies in demonstrating that lightweight 2.5D deep representations combined with hemispheric asymmetry and calibrated ensemble learning can achieve state-of-the-art multi-site generalization while remaining immediately accessible to clinicians via any standard web browser.
+Intended users include parents, caregivers, and healthcare professionals. The platform generates structured, doctor-readable PDF reports to support clinical decision-making. However, the project is strictly scoped for screening, research, and decision support purposes and does not replace professional medical diagnosis by qualified psychiatrists or developmental pediatricians; the system outputs objective binary neuroimaging probabilities paired with validated IASQ cutoff tiers rather than claiming autonomous diagnostic grading. Real-world deployment across hospital networks requires prospective clinical validation and institutional integration.
+
+\section{Organization of the Report}
+The remainder of this report is organized as follows: \textbf{Chapter 2} presents a comprehensive Literature Survey reviewing thirty published research contributions along with a comparative summary and identified research gaps. \textbf{Chapter 3} details the Proposed Methodology, encompassing universal multi-format MRI ingestion, 2.5D spatial tensor synthesis, multi-scale feature extraction, calibrated ensemble learning, IASQ scoring, and geospatial routing. \textbf{Chapter 4} describes the full-stack Implementation, dataset preparation, model pipeline, and automated testing suite. \textbf{Chapter 5} presents the Results and Discussion across both ABIDE and pediatric cohorts. Finally, \textbf{Chapter 6} concludes the report and outlines Multimodal, Federated Learning, and Edge-AI directions for Future Work.
 
 % =========================================================================
 % CHAPTER 2: LITERATURE SURVEY
@@ -285,50 +257,57 @@ Importantly, the platform is scoped strictly as a research and clinical decision
 \chapter{LITERATURE SURVEY}
 
 \section{Overview of the Literature}
-Research relevant to \textbf{NeuroBehavior-ASD} can be grouped into four connected themes: clinical epidemiology, behavioral screening, and responsible medical AI; early brain neurobiology and structural MRI biomarkers in ASD; machine learning, deep learning, and 2.5D representations across multi-site imaging cohorts; and hybrid multimodal fusion with location-aware patient care delivery. The following review discusses thirty published research contributions across these themes, where citation numbers correspond directly to the bibliography at the end of this report.
+Research supporting \textbf{NeuroBehavior-ASD} spans four interrelated themes: multimodal ASD screening surveys and clinical decision support; explainable machine learning and behavioral severity modeling; deep learning, 3D convolutional models, and adaptive AI therapies; and EEG sequence modeling, privacy-preserving federated learning, and structural/functional MRI ensembles. The following survey systematically reviews thirty recent published research contributions, where citation numbers correspond directly to the bibliography at the end of this report.
 
-\section{Clinical Context, Behavioral Screening, and Early Neurobiology of ASD}
-The diagnostic criteria for Autism Spectrum Disorder are standardized by the American Psychiatric Association in DSM-5-TR \cite{american2022dsm5}, encompassing persistent social-communication differences and restricted, repetitive behavioral patterns. Epidemiological monitoring by Maenner \emph{et al.} \cite{maenner2023prevalence} reports ASD prevalence exceeding 1 in 36 children, underscoring the urgency of scalable screening. Randomized controlled evidence by Dawson \emph{et al.} \cite{dawson2010randomized} demonstrated that toddler intervention via the Early Start Denver Model significantly improves cognitive and adaptive outcomes. However, gold-standard diagnostic evaluation using ADOS-G / ADOS-2, as established by Lord \emph{et al.} \cite{lord2000autism}, requires hours of specialist assessment. To expedite culturally relevant primary care triage in India, Mukherjee \emph{et al.} \cite{mukherjee2021indian} validated the 10-item Indian Autism Screening Questionnaire (IASQ), demonstrating high sensitivity and specificity at cutoff score $S \ge 2$. Across clinical AI workflows, Topol \cite{topol2019high} emphasized that algorithmic tools must augment human physicians through transparent Clinical Decision Support Systems (CDSS) rather than replacing clinical judgment.
+\section{Multimodal Surveys, Explainable AI, and Behavioral Screening Frameworks}
+Foundational surveys establish the clinical need for multimodal fusion. Namitha \emph{et al.} \cite{namitha2026} classified AI techniques into single-modality (behavioral, MRI, EEG) and multimodal fusion frameworks encompassing vision, eye-tracking, neuroimaging, and speech, noting that narrow single-center cohorts limit generalizability. Hasan \cite{hasan2025} conducted a systematic review of 12 AI studies targeting preschool ASD detection (reporting AUC scores between 0.65 and 0.997), highlighting small dataset sizes, gender bias, and limited external validation. Ahmed \emph{et al.} \cite{ahmed2025} similarly reviewed ML and DL techniques across behavioral patterns and fMRI imagery, demonstrating that multimodal architectures outperform unimodal baselines despite data integration and compute challenges.
 
-Complementing behavioral instruments, longitudinal neuroimaging research establishes clear biological divergence early in life. Courchesne \emph{et al.} \cite{courchesne2001unusual} identified unusual brain volume acceleration during infancy and toddlerhood in autistic subjects. Shen \emph{et al.} \cite{shen2013early} documented elevated extra-axial cerebrospinal fluid alongside enlarged brain volume in high-risk infants aged 6--24 months. Hazlett \emph{et al.} \cite{hazlett2017early} demonstrated that cortical surface area hyperexpansion between 6 and 12 months precedes formal clinical diagnosis. To facilitate reproducible multi-center neuroimaging ML research, Di Martino \emph{et al.} \cite{dimartino2014autism} introduced the ABIDE I consortium repository. Structural reviews by Amaral \emph{et al.} \cite{amaral2008neuroanatomy} and morphometric analyses by Herbert \emph{et al.} \cite{herbert2004localization} further localized cortical and white-matter volume alterations across subcortical nuclei, corpus callosum, and frontal networks.
+Targeting clinical interpretability and severity, Rathod \emph{et al.} \cite{rathod2026} proposed an Explainable Deep Learning framework applied to behavioral screening data for autism severity classification, though without neuroimaging fusion. To connect screening with real-world care delivery, Vignapiano \emph{et al.} \cite{vignapiano2025} investigated proximity-based analysis combining clinical and hospital process data to design individualized treatment strategies, emphasizing the need for larger hospital validation. Anyom \emph{et al.} \cite{anyom2025} explored AI-based behavioral monitoring from observational and digital tools, identifying the absence of multimodal integration, personalized recommendations, and doctor-readable reports as key clinical barriers.
 
-\section{Machine Learning, Deep Learning, and 2.5D MRI Approaches}
-Expanding multi-site neuroimaging coverage, Di Martino \emph{et al.} \cite{dimartino2017abide2} released ABIDE II, aggregating structural and functional cohorts across international clinical sites. Early machine learning classification pipelines by Ecker \emph{et al.} \cite{ecker2010investigating} extracted cortical thickness and regional morphometry using FreeSurfer paired with Support Vector Machines (SVM), though multi-hour processing times limited real-world clinical adoption. Multi-center studies by Nielsen \emph{et al.} \cite{nielsen2013multisite}, Abraham \emph{et al.} \cite{abraham2017deriving}, and Fortin \emph{et al.} \cite{fortin2018harmonization} revealed that hardware differences across 1.5T and 3.0T scanners introduce substantial distribution shifts requiring careful harmonization and robust representations.
+Explainability and multi-source fusion were further examined by Agrawal and Agrawal \cite{agrawal2025}, who reviewed XAI methodologies across neuroimaging, genetic, and behavioral datasets while pointing out class imbalance and validation gaps. Jyoti \emph{et al.} \cite{jyoti2025} applied Naive Bayes, SVM, and Random Forest with KNN imputation, SMOTE-Tomek balancing, SHAP, and LIME on UCI behavioral datasets (achieving up to 99\% accuracy), noting limited real-world clinical reliability. Shankari \emph{et al.} \cite{shankari2026} reviewed CNN and DNN architectures across MRI, EEG, and behavioral datasets, highlighting the lack of unified platforms integrating personalized recommendations and clinical reports. Munoz-Terol \emph{et al.} \cite{munoz2026} systematically analyzed supervised, unsupervised, deep, and hybrid ML models in \emph{Heliyon}, calling for improved multimodal real-world deployment. Demonstrating multimodal gains directly, Polavarapu \emph{et al.} \cite{polavarapu2026} combined structural MRI (sMRI) with phenotypic data using Decision Trees, Random Forest, and XGBoost (reaching up to 97\% accuracy), confirming that unimodal approaches fail to capture complex ASD markers. Mathkor \cite{mathkor2026} evaluated 1,054 toddler records using Gradient Boosting (98\% accuracy, 0.94 ROC-AUC) with SHAP and LIME explainability, identifying response-to-name and pretend-play as primary predictors while noting a need for longitudinal external validation.
 
-Deep neural networks subsequently automated biomarker discovery. Heinsfeld \emph{et al.} \cite{heinsfeld2018identification} applied deep autoencoders to ABIDE functional connectivity matrices, reaching roughly 70\% accuracy. Eslami \emph{et al.} \cite{eslami2019asd} introduced \emph{ASD-DiagNet}, achieving 70.4\% cross-validation accuracy via hybrid functional autoencoders. Targeting structural MRI directly, Nagashree \emph{et al.} \cite{nagashree2024} proposed a Split and Merge U-Net architecture for corpus callosum segmentation on ABIDE. Full volumetric architectures such as 3D-CNNs by Zou \emph{et al.} \cite{zou20173d} and enhanced 3D-ResNet50 frameworks by Yugander and Jagannath \cite{yugander2026} captured volumetric cues but demanded heavy GPU memory and downsampling. Comprehensive surveys by Khodatars \emph{et al.} \cite{khodatars2021deep} noted that balancing spatial fidelity with low compute remains a primary challenge. To resolve this trade-off, Roth \emph{et al.} \cite{roth2015deeporgan} pioneered multi-channel 2.5D convolutional synthesis, while Sandler \emph{et al.} \cite{sandler2018mobilenetv2} introduced MobileNetV2 inverted residual bottlenecks capable of extracting rich textures on lightweight hardware.
+\section{Machine Learning, Deep Learning, and Adaptive Support Studies}
+Broad trend analyses by Xu \emph{et al.} \cite{xu2025} examined ML models across genetics, eye-gaze behavior, MRI, pregnancy factors, and gut microbiome (AUC up to $\sim$0.95), identifying non-representative cohorts and weak feature standardization as persistent limitations. Focusing specifically on multi-site neuroimaging, Wakelin \cite{wakelin2026} evaluated a deep learning triage pipeline on ABIDE I and II anatomic and resting-state MRI scans paired with demographic features (achieving 71.1\% AUC and 62.6\% accuracy), highlighting high computational complexity and missing recommendation tools. Parpinelli \emph{et al.} \cite{parpinelli2026} developed a stacking ensemble on non-diagnostic healthcare records (73.62\% accuracy), noting limited dataset scale relative to standard questionnaire benchmarks.
 
-\section{Multimodal Integration, Lightweight Ensembles, and Proximity Support}
-Transfer learning from natural-image deep backbones has proven highly effective in clinical diagnostics, as demonstrated by Esteva \emph{et al.} \cite{esteva2017dermatologist}. Recent ASD neuroimaging studies by Mishra and Pati \cite{mishra2026} confirmed that hybrid frameworks combining lightweight CNN embeddings with gradient-boosted ensemble models markedly improve multi-site stability. Beyond imaging alone, Polavarapu \emph{et al.} \cite{polavarapu2026} investigated multimodal integration of structural MRI with phenotypic covariates, and Rajkumar \emph{et al.} \cite{rajkumar2025} evaluated hybrid combinations of visual features and behavioral questionnaires. Finally, Vignapiano \emph{et al.} \cite{vignapiano2025} highlighted the importance of proximity-based support platforms that translate screening outcomes into localized clinical care navigation.
+Comparative deep sequence evaluations by Tasmi and Roy \cite{tasmi2026} and Khan \emph{et al.} \cite{khan2025} benchmarked five deep architectures (DNN, 1D CNN, LSTM, BiLSTM, CNN-LSTM) with SMOTE class balancing on behavioral questionnaires across child, adolescent, and adult cohorts (reaching up to 99.90\% adult, 99\% child, and 93.65\% adolescent accuracy), identifying socioeconomic and cultural diversity gaps. Bridging visual and behavioral cues, Rajkumar \emph{et al.} \cite{rajkumar2025} fused Random Forest (questionnaires) with fine-tuned VGG16 (facial images) via weighted averaging (90\% accuracy), noting the absence of neuroimaging integration. In volumetric MRI processing, Yugander and Jagannath \cite{yugander2026} proposed an Enhanced 3D-ResNet50 model for biomedical ASD detection, which achieved improved volumetric performance at the cost of heavy GPU requirements and lack of behavioral integration.
+
+Beyond initial screening, several recent works address post-screening intervention. Dhar \emph{et al.} \cite{dhar2026} conducted a scoping review of Reinforcement Learning (Q-learning and Deep Q-Networks) for adaptive autism education. Bai and Xiao \cite{bai2026} applied RL-based adaptive prompt selection and fading optimization to personalize skill acquisition, while Atturu \emph{et al.} \cite{atturu2025} reported significant social and developmental gains in a 12-month observational trial using an AI-assisted therapy platform. Across these therapeutic systems, integration with diagnostic screening and medical reporting remains absent.
+
+\section{Sequence Modeling, Federated Learning, and MRI Ensembles}
+Recent neurophysiological and privacy-oriented studies continue to expand ASD methodology. Nour \emph{et al.} \cite{nour2026} combined LSTM and Mamba neural sequence architectures on quantitative EEG signals (reaching $\sim$98.46 AUC), constrained by small EEG-only cohorts without structural MRI integration. To protect patient confidentiality, Rekik \emph{et al.} \cite{rekik2026} applied Federated Learning (FedAvg and q-FedAvg) across age-heterogeneous questionnaire cohorts (up to 97.2\% child accuracy), demonstrating improved privacy and fairness while noting the absence of imaging modalities. Ligin \cite{ligin2025} evaluated classical ML classifiers (SVM, Decision Tree, Random Forest) on structured behavioral and clinical data for early ASD detection, noting limited dataset size and lack of real-time multimodal reporting.
+
+Focusing directly on brain MRI biomarkers, Chen \emph{et al.} \cite{chen2026} constructed predictive whole-brain MR radiomics models distinguishing ASD children from healthy controls, though restricted to MRI-only cohorts. Mishra and Pati \cite{mishra2026} proposed an sMRI-based hybrid framework uniting lightweight deep learning backbones with ensemble machine learning classifiers to reduce computational complexity, while noting missing behavioral fusion, care recommendations, and doctor-readable reports. Rohilla \emph{et al.} \cite{rohilla2024} introduced CC-GCN, a graph-based deep learning architecture over MRI patient networks using clustering coefficients (96.85\% on ABIDE I and 99.1\% on ABIDE II), highlighting the value of structural connectivity cues. Gkintoni \emph{et al.} \cite{gkintoni2025} performed a PRISMA systematic review of 146 neuroimaging AI studies spanning EEG, MRI, fMRI, and DTI (85--99\% accuracy), emphasizing standardization gaps for clinical rollout. Finally, Thakur \emph{et al.} \cite{thakur2025} presented \emph{Ensembler fMRI} on ABIDE and ADHD-200 using DPARSF denoising and ensemble/Logistic Regression models (up to 98.6\% accuracy), highlighting challenges in unimodal pipelines and ASD--ADHD differential overlap.
 
 \section{Comparison of Existing Approaches}
-Table~\ref{tab:lit_comparison} summarizes the reviewed literature across five thematic categories and highlights the specific limitations addressed by \textbf{NeuroBehavior-ASD}.
+Table~\ref{tab:lit_comparison} synthesizes the thirty reviewed studies across five thematic areas and highlights the specific gaps addressed by \textbf{NeuroBehavior-ASD}.
 
 \begin{table}[htbp]
 \centering
-\caption{Comparison of existing approaches related to ASD screening and neuroimaging}
+\caption{Comparison of existing approaches related to ASD detection and support systems}
 \label{tab:lit_comparison}
 \resizebox{\textwidth}{!}{
 \begin{tabular}{p{3.0cm} p{2.3cm} p{4.2cm} p{4.3cm}}
 \toprule
 \textbf{Research Area} & \textbf{Representative References} & \textbf{Main Contribution} & \textbf{Limitation Relevant to This Project} \\
 \midrule
-Clinical Screening, IASQ \& CDSS & \cite{american2022dsm5}--\cite{topol2019high} & Establishes early ASD prevalence, ADOS-2 bottlenecks, validated IASQ, and CDSS ethics. & Behavioral triage alone lacks objective neuroimaging features and unified digital workflows. \\[6pt]
-Early Brain Neurobiology & \cite{courchesne2001unusual}--\cite{herbert2004localization} & Identifies infant brain overgrowth, CSF enlargement, and cortical/subcortical divergence. & Biological studies do not provide automated, clinic-ready diagnostic software. \\[6pt]
-ABIDE Multi-Site \& Morphometry & \cite{dimartino2017abide2}--\cite{fortin2018harmonization} & Provides multi-center benchmarks, FreeSurfer morphometry, and scanner harmonization. & Heavy preprocessing (8--12 hrs) fails on 2D JPEGs and clinic captures. \\[6pt]
-Deep Learning, U-Net \& 3D-CNNs & \cite{heinsfeld2018identification}--\cite{khodatars2021deep} & Automates latent feature learning via autoencoders, Split-Merge U-Net, and 3D-CNNs. & High GPU RAM overhead and site-shift vulnerability ($\sim$65--72\% cross-site). \\[6pt]
-2.5D, Ensembles \& Proximity Routing & \cite{roth2015deeporgan}--\cite{vignapiano2025} & Introduces 2.5D tensors, MobileNetV2 transfer learning, multimodal fusion, and local routing. & Prior works rarely unify multi-format lightbox ingestion, asymmetry, and IASQ in one portal. \\
+Multimodal Surveys \& XAI Behavioral Models & \cite{namitha2026}--\cite{mathkor2026} & Surveys multimodal fusion, XAI (SHAP/LIME), behavioral severity, and proximity therapy planning. & Small single-center datasets; rare integration of MRI, behavioral screening, and PDF reporting in one system. \\[6pt]
+DL Questionnaire \& Hybrid Image Models & \cite{xu2025}--\cite{rajkumar2025} & Benchmarks ABIDE pipelines, SMOTE-balanced sequence models, and facial-questionnaire fusion. & High compute in ABIDE pipelines ($\sim$62.6\% acc. in \cite{wakelin2026}); limited cultural generalization and no sMRI+IASQ portal. \\[6pt]
+3D-ResNet MRI \& RL Adaptive Interventions & \cite{yugander2026}--\cite{atturu2025} & Explores Enhanced 3D-ResNet50 volumetric imaging and RL-guided educational therapy. & Heavy GPU compute in 3D models; RL therapy tools are disconnected from diagnostic triage and reporting. \\[6pt]
+EEG Sequence \& Federated Learning & \cite{nour2026}--\cite{ligin2025} & Applies Mamba+LSTM on EEG and FedAvg federated learning for age-fair private screening. & Restricted to EEG-only or questionnaire-only data without structural MRI integration. \\[6pt]
+MR Radiomics, GNNs \& Hybrid sMRI Ensembles & \cite{chen2026}--\cite{thakur2025} & Uses whole-brain radiomics, CC-GCN graphs, lightweight DL+ensemble sMRI, and Ensembler fMRI. & Unimodal MRI focus; lacks universal ingestion (phone/JPEG/NIfTI), IASQ fusion, and clinic map routing. \\
 \bottomrule
 \end{tabular}
 }
 \end{table}
 
 \section{Research Gaps and Relevance to the Present Project}
-Reviewing the thirty contributions highlights four key gaps addressed directly in this project:
+Synthesizing all thirty literature contributions reveals five clear gaps directly addressed by \textbf{NeuroBehavior-ASD}:
 \begin{enumerate}
-    \item \textbf{Compute vs. Spatial Fidelity Trade-off:} Existing pipelines either lose tissue contrast in raw 2D slices or require expensive GPUs for 3D-CNNs. Our \textbf{2.5D spatial tensor} encodes raw anatomy, Sobel edges, and CLAHE contrast into a standard $224 \times 224 \times 3$ tensor.
-    \item \textbf{Multi-Site Scanner Confounding:} Combining MobileNetV2 flip-averaged embeddings with \textbf{bilateral hemispheric asymmetry} and Youden-calibrated gradient boosting isolates genuine biological biomarkers across 24 sites, achieving \textbf{95.21\% test accuracy} on ABIDE.
-    \item \textbf{Format Inflexibility:} Research tools reject standard PNG/JPEG exports and optical smartphone captures of physical MRI films; our universal ingestion engine processes all four modalities seamlessly.
-    \item \textbf{Disconnected Care Pathways:} NeuroBehavior-ASD bridges neuroimaging predictions with the independent 10-item IASQ survey, automated ReportLab PDF reports, and OpenStreetMap Haversine clinic referral.
+    \item \textbf{Single-Modality Reliance:} Behavioral-only or imaging-only pipelines miss complementary cross-domain markers. Our system independently evaluates both structural brain MRI and the validated 10-item IASQ survey for clinical concordance.
+    \item \textbf{Compute Overhead vs. Spatial Depth:} Volumetric 3D-ResNet models \cite{yugander2026} require heavy GPUs, while naive 2D slices lose tissue boundaries. Our \textbf{2.5D spatial tensor} (Raw + Sobel + CLAHE) plus MobileNetV2 and hemispheric asymmetry achieves \textbf{95.21\% ABIDE test accuracy} on lightweight CPU hardware.
+    \item \textbf{Format Barrier in Real Clinics:} Unlike research-only NIfTI scripts, our universal ingestion engine standardizes NIfTI, PNG, JPEG, and smartphone lightbox photographs.
+    \item \textbf{Lack of Personalized Local Care Guidance:} Beyond binary prediction, OpenStreetMap Haversine proximity routing connects caregivers to the nearest verified clinics and support centers.
+    \item \textbf{Absence of Clinician-Ready Documentation:} Automated ReportLab PDF generation turns algorithmic outputs and itemized IASQ scores into structured, doctor-readable clinical reports.
 \end{enumerate}
 
 % =========================================================================
@@ -598,7 +577,7 @@ J(\theta) = \text{Sensitivity}(\theta) + \text{Specificity}(\theta) - 1, \quad \
 \end{equation}
 
 \section{Behavioral Screening Module (IASQ)}
-Behavioral screening operates independently of the MRI module to preserve psychometric integrity. The system implements the verified 10-item \textbf{Indian Autism Screening Questionnaire (IASQ)} \cite{mukherjee2021indian} for children aged 3 to 18 years, evaluating four developmental domains: social reciprocity (Items 1, 2, 3, 5, 6, 9), speech and communication (Item 4), restricted repetitive patterns (Items 7, 8), and sensory atypicalities (Item 10). Each item is scored dichotomously ($0 = \text{No}$, $1 = \text{Yes}$), yielding a total score $S \in [0, 10]$:
+Behavioral screening operates independently of the MRI module to preserve psychometric integrity. The system implements the verified 10-item \textbf{Indian Autism Screening Questionnaire (IASQ; PMC8062015)} for children aged 3 to 18 years, evaluating four developmental domains: social reciprocity (Items 1, 2, 3, 5, 6, 9), speech and communication (Item 4), restricted repetitive patterns (Items 7, 8), and sensory atypicalities (Item 10). Each item is scored dichotomously ($0 = \text{No}$, $1 = \text{Yes}$), yielding a total score $S \in [0, 10]$:
 \begin{itemize}
     \item \textbf{Primary Clinical Cutoff ($S \ge 2$):} Screen Positive. Strong recommendation for formal diagnostic evaluation (full ISAA / ADOS-2).
     \item \textbf{Community Screening Cutoff ($S = 1$):} Borderline observation; routine pediatric consultation advised.
@@ -1023,101 +1002,101 @@ While the implemented prototype achieves strong benchmark accuracy and end-to-en
 \end{enumerate}
 
 % =========================================================================
-% BIBLIOGRAPHY (EXACTLY 30 ORDERED ENTRIES)
+% BIBLIOGRAPHY (EXACTLY 30 PAPERS FROM USER PDF IN ORDER [1] - [30])
 % =========================================================================
 \clearpage
 \addcontentsline{toc}{chapter}{BIBLIOGRAPHY}
 \begin{thebibliography}{30}
 
-\bibitem{american2022dsm5}
-American Psychiatric Association, \emph{Diagnostic and Statistical Manual of Mental Disorders (DSM-5-TR)}, 5th ed., text rev. Washington, DC: American Psychiatric Association, 2022.
+\bibitem{namitha2026}
+K.~Namitha \emph{et al.}, ``Advancing Autism Spectrum Disorder Diagnosis with Multimodal Data: A Survey,'' \emph{IEEE Open Journal of the Computer Society}, 2026.
 
-\bibitem{maenner2023prevalence}
-M.~J. Maenner \emph{et al.}, ``Prevalence and characteristics of autism spectrum disorder among children aged 8 years --- Autism and Developmental Disabilities Monitoring Network, 11 Sites, United States, 2020,'' \emph{MMWR Surveill. Summ.}, vol.~72, no.~2, pp.~1--14, Mar. 2023.
+\bibitem{hasan2025}
+H.~H. Hasan, ``Artificial Intelligence in Early Detection of Autism Spectrum Disorder for Preschool Ages,'' 2025.
 
-\bibitem{dawson2010randomized}
-G.~Dawson \emph{et al.}, ``Randomized, controlled trial of an intervention for toddlers with autism: The Early Start Denver Model,'' \emph{Pediatrics}, vol.~125, no.~1, pp.~e17--e23, Jan. 2010.
+\bibitem{ahmed2025}
+M.~Ahmed \emph{et al.}, ``Summarizing Recent Developments on Autism Spectrum Disorder Detection and Classification through Machine Learning and Deep Learning Techniques,'' \emph{Applied Sciences}, 2025.
 
-\bibitem{lord2000autism}
-C.~Lord \emph{et al.}, ``The Autism Diagnostic Observation Schedule---Generic: A standard measure of social and communication deficits associated with the spectrum of autism,'' \emph{J. Autism Dev. Disord.}, vol.~30, no.~3, pp.~205--223, Jun. 2000.
+\bibitem{rathod2026}
+V.~N. Rathod \emph{et al.}, ``An Explainable Deep Learning Framework for Screening Level Autism Severity Using Behavioural Data,'' \emph{Discover Applied Sciences}, 2026.
 
-\bibitem{mukherjee2021indian}
-S.~B. Mukherjee, T.~Aneja, V.~Sharma, and R.~K. Paul, ``Indian Autism Screening Questionnaire: Validation for community screening,'' \emph{Indian Pediatr.}, vol.~58, no.~4, pp.~336--340, Apr. 2021.
+\bibitem{vignapiano2025}
+A.~Vignapiano \emph{et al.}, ``Proximity-based Solutions for Optimizing Autism Spectrum Disorder Treatment,'' \emph{Frontiers}, 2025.
 
-\bibitem{topol2019high}
-E.~J. Topol, ``High-performance medicine: The convergence of human and artificial intelligence,'' \emph{Nat. Med.}, vol.~25, no.~1, pp.~44--56, Jan. 2019.
+\bibitem{anyom2025}
+O.~U. Anyom \emph{et al.}, ``Transforming Behavioral Care for Children with Special Needs Using AI,'' \emph{IJSATE}, 2025.
 
-\bibitem{courchesne2001unusual}
-E.~Courchesne \emph{et al.}, ``Unusual brain growth patterns in early life in patients with autistic disorder: An MRI study,'' \emph{Neurology}, vol.~57, no.~2, pp.~245--254, Jul. 2001.
+\bibitem{agrawal2025}
+R.~Agrawal \emph{et al.}, ``Explainable Artificial Intelligence in Healthcare with Focus on ASD,'' \emph{Discover Mental Health}, 2025.
 
-\bibitem{shen2013early}
-M.~D. Shen \emph{et al.}, ``Early brain enlargement and elevated extra-axial fluid in infants who develop autism spectrum disorder,'' \emph{Brain}, vol.~136, no.~9, pp.~2825--2835, Sep. 2013.
+\bibitem{jyoti2025}
+O.~Jyoti \emph{et al.}, ``A Clinically Interpretable Approach for Early Detection of Autism Using Machine Learning with Explainable AI,'' \emph{IEEE Access}, 2025.
 
-\bibitem{hazlett2017early}
-H.~C. Hazlett \emph{et al.}, ``Early brain development in infants at high risk for autism spectrum disorder,'' \emph{Nature}, vol.~542, no.~7641, pp.~348--351, Feb. 2017.
+\bibitem{shankari2026}
+B.~Shankari \emph{et al.}, ``A Comprehensive Review of Autism Detection Using Deep Learning,'' 2026.
 
-\bibitem{dimartino2014autism}
-A.~Di~Martino \emph{et al.}, ``The Autism Brain Imaging Data Exchange: Towards a large-scale evaluation of the intrinsic brain architecture in autism,'' \emph{Mol. Psychiatry}, vol.~19, no.~6, pp.~659--667, Jun. 2014.
-
-\bibitem{amaral2008neuroanatomy}
-D.~G. Amaral, C.~M. Schumann, and C.~W. Nordahl, ``Neuroanatomy of autism,'' \emph{Trends Neurosci.}, vol.~31, no.~3, pp.~137--145, Mar. 2008.
-
-\bibitem{herbert2004localization}
-M.~R. Herbert \emph{et al.}, ``Localization of white matter volume increases in autism and developmental language disorder,'' \emph{Ann. Neurol.}, vol.~55, no.~4, pp.~530--540, Apr. 2004.
-
-\bibitem{dimartino2017abide2}
-A.~Di~Martino \emph{et al.}, ``Enhancing studies of the connectome in autism using the Autism Brain Imaging Data Exchange II,'' \emph{Sci. Data}, vol.~4, Art. no.~170010, Mar. 2017.
-
-\bibitem{ecker2010investigating}
-C.~Ecker \emph{et al.}, ``Investigating the predictive value of whole-brain structural MR scans in autism spectrum disorder: A pattern classification approach,'' \emph{NeuroImage}, vol.~49, no.~1, pp.~44--56, Jan. 2010.
-
-\bibitem{nielsen2013multisite}
-J.~A. Nielsen \emph{et al.}, ``Multisite functional connectivity MRI classification of autism: ABIDE results,'' \emph{Front. Hum. Neurosci.}, vol.~7, Art. no.~599, Sep. 2013.
-
-\bibitem{abraham2017deriving}
-A.~Abraham \emph{et al.}, ``Deriving reproducible biomarkers from multi-site resting-state data: An autism-classification challenge,'' \emph{NeuroImage}, vol.~147, pp.~736--745, Feb. 2017.
-
-\bibitem{fortin2018harmonization}
-J.-P. Fortin \emph{et al.}, ``Harmonization of cortical thickness measurements across scanners and sites,'' \emph{NeuroImage}, vol.~167, pp.~104--120, Feb. 2018.
-
-\bibitem{heinsfeld2018identification}
-A.~S. Heinsfeld, A.~R. Franco, R.~C. Craddock, A.~Buchweitz, and F.~Meneguzzi, ``Identification of autism spectrum disorder using deep learning and the ABIDE dataset,'' \emph{NeuroImage: Clin.}, vol.~17, pp.~16--23, 2018.
-
-\bibitem{eslami2019asd}
-T.~Eslami, V.~Mirjalili, A.~Fong, A.~R. Laird, and F.~Saeed, ``ASD-DiagNet: A hybrid learning approach for detection of autism spectrum disorder using fMRI data,'' \emph{Front. Neuroinform.}, vol.~13, Art. no.~70, Nov. 2019.
-
-\bibitem{nagashree2024}
-N.~Nagashree, A.~Patil, A.~R.~G. Rao, and S.~R.~S. Sanjana, ``A Split and Merge UNet: A Deep Learning Assisted UNet Model to Segment Corpus Callosum of Brain for Automatic Autism Detection,'' \emph{Journal of Multimedia Technology \& Recent Advancements}, vol.~11, no.~3, pp.~1--9, 2024.
-
-\bibitem{zou20173d}
-G.~Zou, J.~Zheng, and X.~Huang, ``3D-CNN based classification of autism spectrum disorder using structural MRI,'' in \emph{Proc. IEEE Int. Conf. Bioinf. Biomed. (BIBM)}, 2017, pp.~1820--1824.
-
-\bibitem{yugander2026}
-P.~Yugander and M.~Jagannath, ``Autism Spectrum Disorder Detection using Enhanced 3D-ResNet50 Algorithm,'' \emph{SSRG Journal}, 2026.
-
-\bibitem{khodatars2021deep}
-M.~Khodatars \emph{et al.}, ``Deep learning for neuroimaging-based diagnosis and rehabilitation of autism spectrum disorder: A review,'' \emph{Artif. Intell. Med.}, vol.~115, Art. no.~102073, May 2021.
-
-\bibitem{roth2015deeporgan}
-H.~R. Roth \emph{et al.}, ``DeepOrgan: Multi-level deep convolutional networks for automated pancreas segmentation,'' in \emph{Proc. MICCAI}, Springer, 2015, pp.~556--564.
-
-\bibitem{sandler2018mobilenetv2}
-M.~Sandler, A.~Howard, M.~Zhu, A.~Zhmoginov, and L.-C. Chen, ``MobileNetV2: Inverted residuals and linear bottlenecks,'' in \emph{Proc. IEEE/CVF CVPR}, 2018, pp.~4510--4520.
-
-\bibitem{esteva2017dermatologist}
-A.~Esteva \emph{et al.}, ``Dermatologist-level classification of skin cancer with deep neural networks,'' \emph{Nature}, vol.~542, pp.~115--118, Feb. 2017.
-
-\bibitem{mishra2026}
-M.~Mishra and U.~C. Pati, ``sMRI Based Hybrid Framework of Lightweight Deep Learning and Ensemble Models for ASD Detection,'' \emph{SN Computer Science}, 2026.
+\bibitem{munoz2026}
+R.~Munoz-Terol \emph{et al.}, ``A Systematic Review of Machine Learning Techniques to Address Diagnosis and Treatment of Autism,'' \emph{Heliyon}, 2026.
 
 \bibitem{polavarapu2026}
 B.~L. Polavarapu \emph{et al.}, ``A Multimodal Framework for Autism Spectrum Disorder Prediction Using sMRI and Phenotype Data,'' 2026.
 
+\bibitem{mathkor2026}
+D.~M. Mathkor, ``Early Screening of Autism Spectrum Disorder in Toddlers Using Machine Learning,'' \emph{Archives of Medical Science}, 2026.
+
+\bibitem{xu2025}
+W.~Xu \emph{et al.}, ``Age of Machine Learning: New Trends in Autism Spectrum Disorder Prediction,'' \emph{Frontiers}, 2025.
+
+\bibitem{wakelin2026}
+E.~A. Wakelin, ``Robust Deep Learning Pipeline to Improve Access to Autism Diagnosis,'' \emph{Discover Artificial Intelligence}, 2026.
+
+\bibitem{parpinelli2026}
+R.~S. Parpinelli \emph{et al.}, ``A Data-Driven Approach for Autism Spectrum Disorder Screening,'' \emph{IEEE Access}, 2026.
+
+\bibitem{tasmi2026}
+J.~M. Tasmi and C.~Roy, ``Autism Spectrum Disorder Detection Using Multiple Deep Learning Models,'' \emph{JCSTS}, 2026.
+
+\bibitem{khan2025}
+M.~N. Khan \emph{et al.}, ``Machine Learning-Based Classification of Autism Spectrum Disorder from Behavioural Questionnaires,'' 2025.
+
 \bibitem{rajkumar2025}
 S.~C. Rajkumar \emph{et al.}, ``A Hybrid Approach Combining Images and Questionnaires for Early Detection of ASD,'' \emph{Image and Vision Computing}, 2025.
 
-\bibitem{vignapiano2025}
-A.~Vignapiano \emph{et al.}, ``Proximity-based Solutions for Optimizing Autism Spectrum Disorder Treatment,'' \emph{Frontiers}, 2025.
+\bibitem{yugander2026}
+P.~Yugander and M.~Jagannath, ``Autism Spectrum Disorder Detection using Enhanced 3D-ResNet50 Algorithm,'' \emph{SSRG Journal}, 2026.
+
+\bibitem{dhar2026}
+S.~R. Dhar \emph{et al.}, ``Reinforcement Learning for Personalized Education in Autism,'' \emph{International Journal of Developmental Disabilities}, 2026.
+
+\bibitem{bai2026}
+Y.~Bai and P.~Xiao, ``Adaptive Prompt Selection and Fading Optimization for Autism Skill Acquisition,'' \emph{Journal of Advanced Computing Systems}, 2026.
+
+\bibitem{atturu2025}
+H.~Atturu \emph{et al.}, ``Effectiveness of AI-Based Platform in Administering Therapies for Children with ASD,'' \emph{JMIR Neurotechnology}, 2025.
+
+\bibitem{nour2026}
+M.~Nour \emph{et al.}, ``EEG-Based Autism Spectrum Disorder Detection Using Neural Sequence Models,'' \emph{Computers and Electrical Engineering}, 2026.
+
+\bibitem{rekik2026}
+S.~Rekik \emph{et al.}, ``Federated Learning for Fair Autism Spectrum Disorder Screening,'' \emph{Frontiers in Digital Health}, 2026.
+
+\bibitem{ligin2025}
+A.~T. Ligin, ``A Machine Learning Framework for Early-Stage Detection of Autism Spectrum Disorders,'' 2025.
+
+\bibitem{chen2026}
+X.~Chen \emph{et al.}, ``Constructing a Predictive Model for Children with Autism Based on Whole-Brain MR Radiomics,'' \emph{American Journal of Neuroradiology}, 2026.
+
+\bibitem{mishra2026}
+M.~Mishra and U.~C. Pati, ``sMRI Based Hybrid Framework of Lightweight Deep Learning and Ensemble Models for ASD Detection,'' \emph{SN Computer Science}, 2026.
+
+\bibitem{rohilla2024}
+S.~Rohilla \emph{et al.}, ``CC-GCN: A Novel Graph-Based Approach for Autism Detection,'' \emph{Springer}, 2024.
+
+\bibitem{gkintoni2025}
+E.~Gkintoni \emph{et al.}, ``AI-Driven Neuroimaging Biomarkers for Early Detection of ASD,'' \emph{Healthcare}, 2025.
+
+\bibitem{thakur2025}
+R.~Thakur \emph{et al.}, ``Ensembler fMRI: An Intelligent Approach for Early Prediction of Autism Disorder,'' \emph{Procedia Computer Science}, 2025.
 
 \end{thebibliography}
 
