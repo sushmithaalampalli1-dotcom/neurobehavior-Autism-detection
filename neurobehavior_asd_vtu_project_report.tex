@@ -12,7 +12,7 @@
 \renewcommand{\familydefault}{\rmdefault}
 \usepackage[top=1in, bottom=1in, left=1.25in, right=1in]{geometry}
 \usepackage{setspace}
-\onehalfspacing
+\setstretch{1.5}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
 \setlength{\emergencystretch}{2em}
@@ -29,7 +29,7 @@
 \usepackage{url}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
-\usepackage{tocloft}
+\usepackage[titles]{tocloft}
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, shapes.multipart, arrows.meta, positioning, calc}
 \usepackage[hidelinks]{hyperref}
@@ -98,16 +98,9 @@
 
 % Table of Contents, List of Tables, List of Figures, and Bibliography naming
 \renewcommand{\contentsname}{TABLE OF CONTENTS}
-\renewcommand{\listtablename}{List of Tables}
-\renewcommand{\listfigurename}{List of Figures}
+\renewcommand{\listtablename}{LIST OF TABLES}
+\renewcommand{\listfigurename}{LIST OF FIGURES}
 \renewcommand{\bibname}{BIBLIOGRAPHY}
-
-\renewcommand{\cfttoctitlefont}{\hfill\Large\bfseries}
-\renewcommand{\cftaftertoctitle}{\hfill\par\vspace{6pt}\hrule height 1pt}
-\renewcommand{\cftlottitlefont}{\hfill\Large\bfseries}
-\renewcommand{\cftafterlottitle}{\hfill\par\vspace{6pt}\hrule height 1pt}
-\renewcommand{\cftloftitlefont}{\hfill\Large\bfseries}
-\renewcommand{\cftafterloftitle}{\hfill\par\vspace{6pt}\hrule height 1pt}
 
 \renewcommand{\cftchapfont}{\bfseries}
 \renewcommand{\cftchappagefont}{\bfseries}
@@ -183,12 +176,13 @@ Evaluated across \textbf{2,221 verified participants} from the international 24-
 \end{flushright}
 \vspace{4pt}
 \hrule height 1pt
-\vspace{14pt}
+\vspace{10pt}
 
 \begingroup
-\renewcommand{\arraystretch}{1.18}
-\begin{center}
-\begin{tabular}{p{4.0cm} p{9.8cm}}
+\setstretch{1.2}
+\renewcommand{\arraystretch}{1.15}
+\noindent
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l@{}}
 \toprule
 \textbf{Abbreviation} & \textbf{Expansion} \\
 \midrule
@@ -213,8 +207,7 @@ ROC-AUC & Receiver Operating Characteristic -- Area Under Curve \\
 RPwD Act & Rights of Persons with Disabilities Act, 2016 \\
 XAI & Explainable Artificial Intelligence \\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{tabular*}
 \endgroup
 
 % =========================================================================
@@ -495,6 +488,7 @@ To capture structural depth without 3D compute overhead, each normalized slice i
     },
     flowarrow/.style={-{Stealth[length=3.2mm, width=2.2mm]}, line width=1.4pt, draw=black!75}
 ]
+\setstretch{1.15}
 
 \node[chbox=teal] (ch2) at (0, 0) {
     {\centering\textbf{\color{teal!80!black}Channel 2: Sobel Gradient ($C_2$)}\par}
@@ -630,6 +624,7 @@ To ensure responsible human-in-the-loop guidance, MRI risk outputs and IASQ beha
     },
     flowarrow/.style={-{Stealth[length=3mm, width=2.1mm]}, line width=1.4pt, draw=black!75}
 ]
+\setstretch{1.15}
 
 % Core Engine Centered at Origin
 \node[centerbox] (core) at (0, 0) {
@@ -761,6 +756,7 @@ Figure~\ref{fig:portal_workflow} illustrates the end-to-end execution workflow i
     },
     flowarrow/.style={-{Stealth[length=3.2mm, width=2.2mm]}, line width=1.5pt, draw=black!75}
 ]
+\setstretch{1.15}
 
 % Row 1: Steps 1 -> 2 -> 3
 \node[uibox=gray] (u1) at (0, 0) {
