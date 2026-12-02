@@ -15,6 +15,8 @@
 \onehalfspacing
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\usepackage{ragged2e}
 
 \usepackage{amsmath, amssymb, amsfonts}
 \usepackage{graphicx}
@@ -74,7 +76,7 @@
 % CHAPTER & SECTION TITLE FORMATTING
 % =========================================================================
 \titleformat{\chapter}[display]
-  {\normalfont\fontsize{18}{22}\bfseries\raggedleft}
+  {\normalfont\fontsize{18}{22}\bfseries\centering}
   {\MakeUppercase{\chaptertitlename}\ \thechapter}
   {8pt}
   {\fontsize{18}{22}\bfseries}
@@ -102,10 +104,10 @@
 
 \renewcommand{\cfttoctitlefont}{\hfill\Large\bfseries}
 \renewcommand{\cftaftertoctitle}{\hfill\par\vspace{6pt}\hrule height 1pt}
-\renewcommand{\cftlottitlefont}{\Large\bfseries}
-\renewcommand{\cftafterlottitle}{\par\vspace{6pt}\hrule height 1pt}
-\renewcommand{\cftloftitlefont}{\Large\bfseries}
-\renewcommand{\cftafterloftitle}{\par\vspace{6pt}\hrule height 1pt}
+\renewcommand{\cftlottitlefont}{\hfill\Large\bfseries}
+\renewcommand{\cftafterlottitle}{\hfill\par\vspace{6pt}\hrule height 1pt}
+\renewcommand{\cftloftitlefont}{\hfill\Large\bfseries}
+\renewcommand{\cftafterloftitle}{\hfill\par\vspace{6pt}\hrule height 1pt}
 
 \renewcommand{\cftchapfont}{\bfseries}
 \renewcommand{\cftchappagefont}{\bfseries}
@@ -122,6 +124,7 @@
 \captionsetup[figure]{justification=centering}
 
 \begin{document}
+\justifying
 
 % =========================================================================
 % FRONT MATTER: STARTS DIRECTLY FROM ABSTRACT SHEET (PAGE iii)
@@ -135,8 +138,10 @@
 \thispagestyle{abstractstyle}
 \addcontentsline{toc}{chapter}{ABSTRACT}
 
-\noindent\textbf{\Large ABSTRACT}
-\vspace{12pt}
+\begin{center}
+\textbf{\Large ABSTRACT}
+\end{center}
+\vspace{8pt}
 
 \noindent\textbf{Abstract---} Autism Spectrum Disorder (ASD) is a complex neurodevelopmental condition that affects social communication, reciprocal interaction, cognitive functioning, and behavioral patterns. Clinical evidence establishes that early therapeutic intervention initiated during infancy and toddlerhood significantly improves long-term language and adaptive outcomes. However, conventional diagnostic protocols such as ADOS-2 and ADI-R depend on multi-hour specialist evaluations, resulting in clinical waitlists extending 18 to 36 months. This project presents \textbf{NeuroBehavior-ASD}, an accessible, web-based Clinical Decision Support System (CDSS) that integrates deep learning-based structural brain MRI classification, validated behavioral screening, automated report compilation, and location-aware healthcare resource discovery.
 
@@ -173,9 +178,9 @@ Evaluated across \textbf{2,221 verified participants} from the international 24-
 % -------------------------------------------------------------------------
 \clearpage
 \addcontentsline{toc}{chapter}{LIST OF ABBREVIATIONS}
-\begin{flushright}
+\begin{center}
 \textbf{\Large List of Abbreviations}
-\end{flushright}
+\end{center}
 \vspace{4pt}
 \hrule height 1pt
 \vspace{14pt}
