@@ -178,76 +178,44 @@ Evaluated across \textbf{2,221 verified participants} from the international 24-
 % -------------------------------------------------------------------------
 \clearpage
 \addcontentsline{toc}{chapter}{LIST OF ABBREVIATIONS}
-\begin{center}
+\begin{flushright}
 \textbf{\Large List of Abbreviations}
-\end{center}
+\end{flushright}
 \vspace{4pt}
 \hrule height 1pt
 \vspace{14pt}
 
+\begingroup
+\renewcommand{\arraystretch}{1.18}
 \begin{center}
-\begin{tabular}{|p{4.2cm}|p{9.8cm}|}
-\hline
+\begin{tabular}{p{4.0cm} p{9.8cm}}
+\toprule
 \textbf{Abbreviation} & \textbf{Expansion} \\
-\hline
+\midrule
 ABIDE & Autism Brain Imaging Data Exchange \\
-\hline
 ADI-R & Autism Diagnostic Interview--Revised \\
-\hline
 ADOS-2 & Autism Diagnostic Observation Schedule, Second Edition \\
-\hline
 AI & Artificial Intelligence \\
-\hline
 ASD & Autism Spectrum Disorder \\
-\hline
 CDSS & Clinical Decision Support System \\
-\hline
 CLAHE & Contrast Limited Adaptive Histogram Equalization \\
-\hline
 CNN & Convolutional Neural Network \\
-\hline
-CV & Computer Vision \\
-\hline
 DL & Deep Learning \\
-\hline
 DTI & Diffusion Tensor Imaging \\
-\hline
-EXIF & Exchangeable Image File Format \\
-\hline
 fMRI & Functional Magnetic Resonance Imaging \\
-\hline
 Grad-CAM & Gradient-weighted Class Activation Mapping \\
-\hline
 HistGB & Histogram-based Gradient Boosting \\
-\hline
-HMAC & Hash-based Message Authentication Code \\
-\hline
 IASQ & Indian Autism Screening Questionnaire \\
-\hline
 ISAA & Indian Scale for Assessment of Autism \\
-\hline
-mAP / ROC-AUC & Receiver Operating Characteristic -- Area Under Curve \\
-\hline
 MRI / sMRI & Magnetic Resonance Imaging / Structural MRI \\
-\hline
 NIfTI & Neuroimaging Informatics Technology Initiative \\
-\hline
-NIEPID & National Institute for the Empowerment of Persons with Intellectual Disabilities \\
-\hline
-PACS & Picture Archiving and Communication System \\
-\hline
-RAS+ & Right-Anterior-Superior Canonical Anatomical Space \\
-\hline
-ReLU & Rectified Linear Unit \\
-\hline
-REST API & Representational State Transfer Application Programming Interface \\
-\hline
+ROC-AUC & Receiver Operating Characteristic -- Area Under Curve \\
 RPwD Act & Rights of Persons with Disabilities Act, 2016 \\
-\hline
 XAI & Explainable Artificial Intelligence \\
-\hline
+\bottomrule
 \end{tabular}
 \end{center}
+\endgroup
 
 % =========================================================================
 % MAIN CHAPTERS (ARABIC PAGE NUMBERING FROM 1)
@@ -369,7 +337,7 @@ As shown in Figure~\ref{fig:system_architecture}, the platform operates as a dec
     \item \textbf{Application Services (Support System):} Synthesizes dual-modality clinical concordance, compiles physician-ready PDF reports via ReportLab, isolates patient assessment history in SQLite, and computes Haversine driving/geodesic distances on OpenStreetMap to nearby autism centers.
 \end{enumerate}
 
-% Figure 3.1: System Architecture (Zero-Overlap 2x2 Relative Grid)
+% Figure 3.1: System Architecture (Strictly Orthogonal Locked 2x2 Grid)
 \begin{figure}[htbp]
 \centering
 \resizebox{0.96\textwidth}{!}{
@@ -378,10 +346,11 @@ As shown in Figure~\ref{fig:system_architecture}, the platform operates as a dec
     stagecard/.style={
         rectangle,
         draw=#1!80!black, fill=#1!6, line width=1.1pt, rounded corners=5pt,
-        text width=6.1cm, minimum height=4.1cm, align=left, inner sep=8pt
+        text width=6.2cm, minimum height=4.5cm, align=left, inner sep=8pt
     },
     flowarrow/.style={-{Stealth[length=3.2mm, width=2.2mm]}, line width=1.5pt, draw=black!75}
 ]
+\setstretch{1.15}
 
 % Stage 1: Top-Left
 \node[stagecard=blue] (step1) at (0, 0) {
@@ -396,8 +365,8 @@ As shown in Figure~\ref{fig:system_architecture}, the platform operates as a dec
     $\bullet$ Percentile-clipped normalization $[0, 1]$
 };
 
-% Stage 2: Top-Right (strictly relative to step1)
-\node[stagecard=teal, right=2.4cm of step1] (step2) {
+% Stage 2: Top-Right (strictly locked horizontally to step1)
+\node[stagecard=teal, right=2.6cm of step1] (step2) {
     {\centering\textbf{\color{teal!80!black}STAGE 2: 2.5D Spatial Tensor Fusion}\par}
     \vspace{3pt}\noindent{\color{teal!70!black}\rule{\linewidth}{0.8pt}}\par\vspace{5pt}
     \footnotesize
@@ -409,21 +378,8 @@ As shown in Figure~\ref{fig:system_architecture}, the platform operates as a dec
     $\bullet$ Rich 3D-like spatial depth with zero GPU lag
 };
 
-% Stage 3: Bottom-Right (strictly below step2)
-\node[stagecard=purple, below=1.8cm of step2] (step3) {
-    {\centering\textbf{\color{purple!80!black}STAGE 3: Deep AI \& Symmetry Ensemble}\par}
-    \vspace{3pt}\noindent{\color{purple!70!black}\rule{\linewidth}{0.8pt}}\par\vspace{5pt}
-    \footnotesize
-    $\bullet$ \textbf{Multi-Scale Biomarker Extraction (1,350-dim):}\\
-    \quad $\cdot$ MobileNetV2 Textures (1,280, flip-averaged)\\
-    \quad $\cdot$ Custom 4-Stage 2.5D CNN Latent Shapes (64)\\
-    \quad $\cdot$ Left-vs-Right Brain Asymmetry ($\mathbf{a}_\mu, \mathbf{a}_\sigma$)\\
-    $\bullet$ Soft-Voting: GBDT + HistGB + Logistic Reg.\\
-    $\bullet$ Youden's $J$ calibrated cutoff (\textbf{95.21\% ABIDE Acc.})
-};
-
-% Stage 4: Bottom-Left (strictly below step1)
-\node[stagecard=green!70!black, below=1.8cm of step1] (step4) {
+% Stage 4: Bottom-Left (anchored below step1 so row 2 clears tallest top box)
+\node[stagecard=green!70!black, below=2.0cm of step1] (step4) {
     {\centering\textbf{\color{green!55!black}STAGE 4: Clinical Action \& Referral}\par}
     \vspace{3pt}\noindent{\color{green!55!black}\rule{\linewidth}{0.8pt}}\par\vspace{5pt}
     \footnotesize
@@ -435,10 +391,23 @@ As shown in Figure~\ref{fig:system_architecture}, the platform operates as a dec
     \quad $\cdot$ Haversine distance to nearest child centers
 };
 
-% Clean Flow Arrows Placed Outside Nodes
-\draw[flowarrow] (step1.east) -- node[above=3pt, font=\scriptsize\bfseries] {Normalized Slice} (step2.west);
-\draw[flowarrow] (step2.south) -- node[right=4pt, font=\scriptsize\bfseries] {$224 \times 224 \times 3$ Tensor} (step3.north);
-\draw[flowarrow] (step3.west) -- node[above=3pt, font=\scriptsize\bfseries] {Risk Score $P$} (step4.east);
+% Stage 3: Bottom-Right (locked horizontally to step4 -> strictly 0-degree flat arrow!)
+\node[stagecard=purple, right=2.6cm of step4] (step3) {
+    {\centering\textbf{\color{purple!80!black}STAGE 3: Deep AI \& Symmetry Ensemble}\par}
+    \vspace{3pt}\noindent{\color{purple!70!black}\rule{\linewidth}{0.8pt}}\par\vspace{5pt}
+    \footnotesize
+    $\bullet$ \textbf{Multi-Scale Biomarker Extraction (1,350-dim):}\\
+    \quad $\cdot$ MobileNetV2 Textures (1,280, flip-averaged)\\
+    \quad $\cdot$ Custom 4-Stage 2.5D CNN Latent Shapes (64)\\
+    \quad $\cdot$ Left-vs-Right Brain Asymmetry ($\mathbf{a}_\mu, \mathbf{a}_\sigma$)\\
+    $\bullet$ Soft-Voting: GBDT + HistGB + Logistic Reg.\\
+    $\bullet$ Youden's $J$ calibrated cutoff (\textbf{95.21\% ABIDE Acc.})
+};
+
+% Strictly Orthogonal Arrows with Cleanly Centered Text Labels
+\draw[flowarrow] (step1.east) -- node[above=4pt, font=\scriptsize\bfseries] {Normalized Slice} (step1.east -| step2.west);
+\draw[flowarrow] (step2.south) -- node[right=5pt, font=\scriptsize\bfseries] {$224 \times 224 \times 3$ Tensor} (step2.south |- step3.north);
+\draw[flowarrow] (step3.west) -- node[above=4pt, font=\scriptsize\bfseries] {Risk Score $P$} (step4.east);
 
 \end{tikzpicture}
 }
