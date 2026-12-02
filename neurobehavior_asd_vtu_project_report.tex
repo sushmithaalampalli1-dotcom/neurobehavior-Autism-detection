@@ -5,11 +5,9 @@
 % =========================================================================
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{mathptmx} % Times New Roman font across text and equations
-\renewcommand{\rmdefault}{ptm}
-\renewcommand{\sfdefault}{ptm}
-\renewcommand{\ttdefault}{ptm}
-\renewcommand{\familydefault}{\rmdefault}
+\usepackage{amsmath}
+\usepackage{newtxtext} % Genuine Times New Roman style across all text
+\usepackage{newtxmath} % Genuine Times New Roman style across all math & symbols
 \usepackage[top=0.8in, bottom=0.8in, left=0.85in, right=0.85in, headheight=16pt, headsep=12pt, footskip=22pt]{geometry}
 \usepackage{setspace}
 \setstretch{1.5}
@@ -20,7 +18,6 @@
 \setlength{\textfloatsep}{10pt}
 \usepackage{ragged2e}
 
-\usepackage{amsmath, amssymb, amsfonts}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
@@ -117,8 +114,14 @@
 \captionsetup[table]{justification=raggedright, singlelinecheck=false}
 \captionsetup[figure]{justification=centering}
 
+% Force Times New Roman across EVERY family (roman, sans, monospace, URLs, TikZ)
+\renewcommand{\sfdefault}{\rmdefault}
+\renewcommand{\ttdefault}{\rmdefault}
+\renewcommand{\familydefault}{\rmdefault}
+\urlstyle{same}
+
 \begin{document}
-\justifying
+\normalfont\justifying
 
 % =========================================================================
 % FRONT MATTER: STARTS DIRECTLY FROM ABSTRACT SHEET (PAGE iii)
