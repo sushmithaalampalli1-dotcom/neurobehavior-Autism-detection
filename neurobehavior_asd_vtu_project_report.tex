@@ -23,7 +23,7 @@
 \usepackage{titlesec}
 \usepackage{tocloft}
 \usepackage{tikz}
-\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+\usetikzlibrary{shapes.geometric, shapes.multipart, arrows.meta, positioning, calc}
 \usepackage[hidelinks]{hyperref}
 
 % =========================================================================
@@ -212,56 +212,56 @@ XAI & Explainable Artificial Intelligence \\
 % =========================================================================
 \chapter{INTRODUCTION}
 
-Autism Spectrum Disorder (ASD) is a complex neurodevelopmental condition characterized by persistent differences in social communication, reciprocal social interaction, sensory processing, and restricted, repetitive patterns of behavior or interests. Globally, epidemiological surveillance indicates that ASD affects approximately 1 in 36 children, making early identification a major public health priority. Because early brain development exhibits high neuroplasticity during the first three to four years of life, timely behavioral, speech, and occupational therapies can dramatically improve cognitive outcomes, communication abilities, and lifelong independence.
+Autism Spectrum Disorder (ASD) is a complex neurodevelopmental condition characterized by persistent differences in social communication, reciprocal social interaction, sensory processing, and restricted, repetitive patterns of behavior or interests \cite{american2022dsm5}. Globally, epidemiological surveillance by the Centers for Disease Control and Prevention (CDC) indicates that ASD affects approximately 1 in 36 children, making early identification a major public health priority \cite{maenner2023prevalence}. Because early brain development exhibits high neuroplasticity during the first three to four years of life, timely behavioral, speech, and occupational therapies can dramatically improve cognitive outcomes, communication abilities, and lifelong independence \cite{dawson2010randomized}.
 
-Despite the critical importance of early intervention, formal clinical identification remains slow and resource-constrained. Current diagnostic workflows rely heavily on observational instruments such as the Autism Diagnostic Observation Schedule (ADOS-2) and the Autism Diagnostic Interview--Revised (ADI-R), which demand 2 to 4 hours of intensive assessment by scarce developmental pediatricians, child psychiatrists, and clinical psychologists. Consequently, families—particularly in semi-urban and rural regions—frequently endure diagnostic waitlists spanning 18 to 36 months. Advances in structural Magnetic Resonance Imaging (sMRI) and Artificial Intelligence (AI) offer promising opportunities to analyze subtle neuroanatomical patterns associated with ASD and accelerate preliminary clinical triage.
+Despite the critical importance of early intervention, formal clinical identification remains slow and resource-constrained. Current diagnostic workflows rely heavily on observational instruments such as the Autism Diagnostic Observation Schedule, Second Edition (ADOS-2) and the Autism Diagnostic Interview--Revised (ADI-R), which demand 2 to 4 hours of intensive assessment by scarce developmental pediatricians, child psychiatrists, and clinical psychologists \cite{lord2000autism}. Consequently, families—particularly in semi-urban and rural regions—frequently endure diagnostic waitlists spanning 18 to 36 months. Recent advances in structural Magnetic Resonance Imaging (sMRI) and Artificial Intelligence (AI) offer promising opportunities to analyze subtle neuroanatomical patterns associated with ASD and accelerate preliminary clinical triage \cite{namitha2026, hasan2025}.
 
-The project \textbf{NeuroBehavior-ASD} addresses this gap by combining deep learning-based brain MRI analysis with a culturally validated behavioral questionnaire and location-aware healthcare support services within a unified web platform. Rather than limiting usability to specialized research hardware, the system accepts diverse clinical image formats, synthesizes multi-channel 2.5D spatial representations, evaluates bilateral brain symmetry, administers the 10-item Indian Autism Screening Questionnaire (IASQ), compiles doctor-readable PDF reports, and guides caregivers to the nearest accredited diagnostic and therapy centers.
+The project \textbf{NeuroBehavior-ASD} addresses this gap by combining deep learning-based brain MRI analysis with a culturally validated behavioral questionnaire and location-aware healthcare support services within a unified web platform. Rather than limiting usability to specialized research hardware, the system accepts diverse clinical image formats, synthesizes multi-channel 2.5D spatial representations, evaluates bilateral brain symmetry, administers the 10-item Indian Autism Screening Questionnaire (IASQ) \cite{mukherjee2021indian}, compiles doctor-readable PDF reports, and guides caregivers to the nearest accredited diagnostic and therapy centers \cite{vignapiano2025}.
 
 \section{Background and Overview}
-Modern autism screening research spans neurobiology, medical image processing, machine learning, psychometrics, and clinical decision support engineering. Structural MRI provides non-invasive, radiation-free visualization of cortical and subcortical brain anatomy. Neuroanatomical studies have reported early brain volume overgrowth, altered cortical thickness, extra-axial cerebrospinal fluid prominence, and differences in structures such as the corpus callosum, caudate, putamen, and thalamus in individuals on the autism spectrum.
+Modern autism screening research spans neurobiology, medical image processing, machine learning, psychometrics, and clinical decision support engineering \cite{khodatars2021deep}. Structural MRI provides non-invasive, radiation-free visualization of cortical and subcortical brain anatomy. Neuroanatomical studies have reported early brain volume overgrowth \cite{courchesne2001unusual}, altered cortical surface expansion \cite{hazlett2017early}, extra-axial cerebrospinal fluid prominence \cite{shen2013early}, localized white-matter increases \cite{herbert2004localization}, and structural differences across subcortical structures such as the corpus callosum, caudate, putamen, and thalamus in individuals on the autism spectrum \cite{amaral2008neuroanatomy, ecker2010investigating}.
 
-However, translating MRI research algorithms into practical clinical software presents significant technical obstacles. Full 3D convolutional neural networks (3D-CNNs) demand substantial GPU memory and large parameter budgets, often overfitting on clinical cohorts while crashing on standard hospital desktop hardware. Conversely, standard single-slice 2D models discard crucial tissue boundaries and internal contrast variations. In \textbf{NeuroBehavior-ASD}, we bridge this divide using a lightweight \textbf{2.5D spatial tensor formulation} coupled with depthwise separable MobileNetV2 representations, custom convolutional features, and hemispheric asymmetry metrics, paired alongside an independent behavioral intake module.
+However, translating MRI research algorithms into practical clinical software presents significant technical obstacles. Full 3D convolutional neural networks (3D-CNNs) demand substantial GPU memory and large parameter budgets, often overfitting on clinical cohorts while crashing on standard hospital desktop hardware \cite{zou20173d, yugander2026}. Conversely, standard single-slice 2D models discard crucial tissue boundaries and internal contrast variations \cite{roth2015deeporgan}. In \textbf{NeuroBehavior-ASD}, we bridge this divide using a lightweight \textbf{2.5D spatial tensor formulation} coupled with depthwise separable MobileNetV2 representations \cite{sandler2018mobilenetv2}, custom convolutional features, and hemispheric asymmetry metrics, paired alongside an independent behavioral intake module.
 
 \section{Importance of Early ASD Identification}
-Early childhood—particularly between 12 and 48 months of age—represents the period of maximum synaptic plasticity in the human brain. Clinical trials demonstrate that toddlers enrolled in structured early intervention programs (such as the Early Start Denver Model or targeted speech-language therapy) achieve substantial gains in expressive vocabulary, adaptive daily living skills, and social engagement compared to children diagnosed after school entry.
+Early childhood—particularly between 12 and 48 months of age—represents the period of maximum synaptic plasticity in the human brain \cite{courchesne2001unusual, hazlett2017early}. Randomized clinical trials demonstrate that toddlers enrolled in structured early intervention programs (such as the Early Start Denver Model or targeted speech-language therapy) achieve substantial gains in expressive vocabulary, adaptive daily living skills, and social engagement compared to children diagnosed after school entry \cite{dawson2010randomized}.
 
-Early screening tools do not aim to replace comprehensive multidisciplinary clinical diagnosis. Instead, they act as rapid triage mechanisms that flag high-risk children early, allowing primary care pediatricians to prioritize specialist referrals and initiate supportive developmental therapies without unnecessary multi-year delays.
+Early screening tools do not aim to replace comprehensive multidisciplinary clinical diagnosis \cite{topol2019high}. Instead, they act as rapid triage mechanisms that flag high-risk children early, allowing primary care pediatricians to prioritize specialist referrals and initiate supportive developmental therapies without unnecessary multi-year delays.
 
 \section{Delays in Traditional Behavioral Diagnosis}
-Traditional ASD diagnosis relies almost exclusively on subjective behavioral observation and lengthy caregiver interviews. Several systemic factors exacerbate diagnostic delays:
+Traditional ASD diagnosis relies almost exclusively on subjective behavioral observation and lengthy caregiver interviews \cite{lord2000autism}. Several systemic factors exacerbate diagnostic delays:
 \begin{itemize}
     \item \textbf{Specialist Scarcity:} Certified developmental neurologists and child psychiatrists are heavily concentrated in metropolitan tertiary centers, leaving district hospitals understaffed.
-    \item \textbf{Time-Intensive Protocols:} Gold-standard evaluations require multi-hour observation sessions across multiple visits.
-    \item \textbf{Cultural and Linguistic Barriers:} Western screening instruments often require cultural adaptation for local caregiving contexts; in India, tools such as the ISAA and the brief 10-item IASQ were specifically validated to address this gap.
-    \item \textbf{Fragmented Care Pathways:} Even when concerns are identified, caregivers frequently lack clear documentation or geospatial guidance to locate verified rehabilitation facilities nearby.
+    \item \textbf{Time-Intensive Protocols:} Gold-standard evaluations (ADOS-2/ADI-R) require multi-hour observation sessions across multiple visits \cite{lord2000autism}.
+    \item \textbf{Cultural and Linguistic Barriers:} Western screening instruments such as M-CHAT-R/F \cite{robins2014validation} require cultural adaptation for local caregiving contexts; in India, tools such as the ISAA \cite{nimh2009isaa} and the brief 10-item IASQ \cite{mukherjee2021indian} were specifically validated to address this gap.
+    \item \textbf{Fragmented Care Pathways:} Even when concerns are identified, caregivers frequently lack clear documentation or geospatial guidance to locate verified rehabilitation facilities nearby \cite{vignapiano2025}.
 \end{itemize}
 
 \section{Impact on Child Neurodevelopment and Families}
-When developmental screening is delayed until ages 6 to 8, children miss crucial pre-school developmental windows. Missed early intervention increases long-term educational challenges, caregiver stress, and socio-economic burdens on families. Conversely, an accessible screening workflow that combines objective neuroimaging markers with structured parental observations empowers clinicians to act decisively during early developmental windows while reassuring families of typical trajectories when screening concordance is negative.
+When developmental screening is delayed until ages 6 to 8, children miss crucial pre-school developmental windows \cite{dawson2010randomized, maenner2023prevalence}. Missed early intervention increases long-term educational challenges, caregiver stress, and socio-economic burdens on families. Conversely, an accessible screening workflow that combines objective neuroimaging markers with structured parental observations empowers clinicians to act decisively during early developmental windows while reassuring families of typical trajectories when screening concordance is negative \cite{rajkumar2025, topol2019high}.
 
 \section{Need for an Alternative Supporting Solution}
-An artificial screening platform can never replace human empathy, clinical expertise, or multidisciplinary psychiatric diagnosis. Nevertheless, technology serves as an essential force multiplier in primary healthcare. There is a pressing need for a practical, low-cost Clinical Decision Support System (CDSS) that:
+An artificial screening platform can never replace human empathy, clinical expertise, or multidisciplinary psychiatric diagnosis \cite{topol2019high, parpinelli2026}. Nevertheless, technology serves as an essential force multiplier in primary healthcare. There is a pressing need for a practical, low-cost Clinical Decision Support System (CDSS) that:
 \begin{enumerate}
     \item Operates across standard hospital image exports and smartphone captures rather than requiring rare research formats alone.
-    \item Runs efficiently on standard CPU/cloud servers without requiring high-end GPU clusters.
-    \item Maintains strict separation between biological neuroimaging scoring and validated caregiver behavioral screening to provide transparent clinical concordance.
-    \item Delivers actionable outputs—doctor-ready PDF summaries and local clinic routing—rather than raw probability numbers.
+    \item Runs efficiently on standard CPU/cloud servers without requiring high-end GPU clusters \cite{sandler2018mobilenetv2, mishra2026}.
+    \item Maintains strict separation between biological neuroimaging scoring and validated caregiver behavioral screening \cite{mukherjee2021indian} to provide transparent clinical concordance.
+    \item Delivers actionable outputs—doctor-ready PDF summaries and local clinic routing \cite{vignapiano2025}—rather than raw probability numbers.
 \end{enumerate}
 
 \section{Problem Statement}
-Existing automated ASD classification pipelines suffer from five interconnected limitations: (1) heavy computational overhead and overfitting in 3D-CNNs; (2) spatial context and contrast loss in standard single-channel 2D slices; (3) sensitivity to scanner inhomogeneity across multi-site imaging cohorts; (4) format incompatibility with real-world clinic exports (JPEG/PNG and lightbox photographs); and (5) complete separation from behavioral questionnaires and clinical care routing. 
+Existing automated ASD classification pipelines suffer from five interconnected limitations: (1) heavy computational overhead and overfitting in 3D-CNNs \cite{zou20173d}; (2) spatial context and contrast loss in standard single-channel 2D slices; (3) sensitivity to scanner inhomogeneity across multi-site imaging cohorts such as ABIDE \cite{dimartino2014autism, dimartino2017abide2, nielsen2013multisite, fortin2018harmonization}; (4) format incompatibility with real-world clinic exports (JPEG/PNG and lightbox photographs); and (5) complete separation from behavioral questionnaires and clinical care routing \cite{rajkumar2025, vignapiano2025}. 
 
 The challenge addressed in \textbf{NeuroBehavior-ASD} is to design, train, and deploy an end-to-end screening platform that ingests diverse MRI formats into a 2.5D multi-scale ensemble achieving high multi-site generalizability without data leakage, while integrating the validated 10-item IASQ screening module, automated PDF reporting, and geodesic proximity referral within a secure web application.
 
 \section{Aim and Objectives}
 The aim of this project is to build and validate an integrated neuroimaging and behavioral decision support platform for early Autism Spectrum Disorder screening and care discovery. The specific objectives are:
 \begin{enumerate}
-    \item To curate and partition multi-site ABIDE I/II structural MRI data (2,221 subjects) and a standardized pediatric 2-months JPEG cohort (250 scans) using strict subject-level, zero-leakage splits.
+    \item To curate and partition multi-site ABIDE I/II structural MRI data (2,221 subjects) \cite{dimartino2014autism, dimartino2017abide2} and a standardized pediatric 2-months JPEG cohort (250 scans) using strict subject-level, zero-leakage splits.
     \item To develop a universal multi-format clinical ingestion engine supporting 3D NIfTI, PNG, JPEG, and smartphone lightbox captures with automated glare and perspective correction.
-    \item To synthesize a 3-channel 2.5D spatial tensor ($224 \times 224 \times 3$) fusing normalized intensity, Sobel boundary gradients, and CLAHE subcortical contrast.
-    \item To extract MobileNetV2 deep textures, 4-stage CNN latent embeddings, and bilateral hemispheric brain asymmetry indices classified through a calibrated gradient-boosted ensemble using Youden's $J$ optimization.
-    \item To implement an independent behavioral screening module based on the 10-item Indian Autism Screening Questionnaire (IASQ) with validated clinical cutoffs ($S \ge 1$ and $S \ge 2$).
+    \item To synthesize a 3-channel 2.5D spatial tensor ($224 \times 224 \times 3$) fusing normalized intensity, Sobel boundary gradients, and CLAHE subcortical contrast \cite{roth2015deeporgan}.
+    \item To extract MobileNetV2 deep textures \cite{sandler2018mobilenetv2}, 4-stage CNN latent embeddings, and bilateral hemispheric brain asymmetry indices classified through a calibrated gradient-boosted ensemble using Youden's $J$ optimization.
+    \item To implement an independent behavioral screening module based on the 10-item Indian Autism Screening Questionnaire (IASQ) \cite{mukherjee2021indian} with validated clinical cutoffs ($S \ge 1$ and $S \ge 2$).
     \item To build a secure full-stack web portal (React 18 + Flask 3.1) featuring cryptographic session management, automated ReportLab clinical PDF reports, and OpenStreetMap Haversine clinic routing.
     \item To validate all machine learning models and full-stack software workflows using held-out test partitions and automated Pytest security and integration suites.
 \end{enumerate}
@@ -269,7 +269,7 @@ The aim of this project is to build and validate an integrated neuroimaging and 
 \section{Scope and Significance}
 The implemented scope encompasses the complete full-stack web application, the universal MRI preprocessor, the 2.5D tensor and multi-scale ensemble inference engine, the IASQ behavioral screening service, the ReportLab PDF generator, and the OpenStreetMap referral directory. All reported metrics on the 334 untouched ABIDE test subjects and 38 untouched pediatric test scans reflect strictly verified, leakage-free empirical evaluation.
 
-Importantly, the platform is scoped strictly as a research and clinical decision support prototype. Autonomous diagnosis without qualified clinical review, functional resting-state fMRI connectomes, and prospective hospital trials remain outside the validated current deployment and are detailed as future extensions. The significance of this work lies in demonstrating that lightweight 2.5D deep representations combined with hemispheric asymmetry and calibrated ensemble learning can achieve state-of-the-art multi-site generalization while remaining immediately accessible to clinicians via any standard web browser.
+Importantly, the platform is scoped strictly as a research and clinical decision support prototype \cite{topol2019high}. Autonomous diagnosis without qualified clinical review, functional resting-state fMRI connectomes \cite{heinsfeld2018identification, eslami2019asd}, and prospective hospital trials remain outside the validated current deployment and are detailed as future extensions. The significance of this work lies in demonstrating that lightweight 2.5D deep representations combined with hemispheric asymmetry and calibrated ensemble learning can achieve state-of-the-art multi-site generalization while remaining immediately accessible to clinicians via any standard web browser.
 
 % =========================================================================
 % CHAPTER 2: LITERATURE SURVEY
@@ -342,75 +342,77 @@ As shown in Figure~\ref{fig:system_architecture}, the platform operates as a dec
     \item \textbf{Application Services (Support System):} Synthesizes dual-modality clinical concordance, compiles physician-ready PDF reports via ReportLab, isolates patient assessment history in SQLite, and computes Haversine driving/geodesic distances on OpenStreetMap to nearby autism centers.
 \end{enumerate}
 
-% Figure 3.1: System Architecture
+% Figure 3.1: System Architecture (Spacious 2x2 Flow with Header Bars)
 \begin{figure}[htbp]
 \centering
-\resizebox{\textwidth}{!}{
+\resizebox{0.96\textwidth}{!}{
 \begin{tikzpicture}[
     font=\small,
-    stepbox/.style={rectangle, draw=#1!80, fill=#1!8, rounded corners=6pt, thick, align=left, minimum height=4.2cm, text width=3.7cm, inner sep=8pt},
-    stepbadge/.style={rectangle, draw=#1!90, fill=#1!80, rounded corners=3pt, font=\scriptsize\bfseries\color{white}, inner sep=3pt},
-    arrow/.style={-{Stealth[scale=1.2]}, very thick, draw=gray!70}
+    stagecard/.style={
+        rectangle split, rectangle split parts=2,
+        rectangle split part fill={#1!80!black, #1!7},
+        draw=#1!80!black, line width=1.1pt, rounded corners=5pt,
+        text width=5.6cm, align=left, inner sep=7pt
+    },
+    flowarrow/.style={-{Stealth[length=3.2mm, width=2.2mm]}, line width=1.5pt, draw=black!75}
 ]
 
-\node[stepbox=blue] (step1) at (0, 0) {
-    \vspace{0.35cm}
-    \textbf{\color{blue!90} Universal Ingestion}\\[4pt]
+% Stage 1: Top-Left
+\node[stagecard=blue] (step1) at (0, 0) {
+    \centering\color{white}\textbf{STAGE 1: Universal Scan Ingestion}
+    \nodepart{second}
     \footnotesize
-    $\bullet$ \textbf{Supported Formats:}\\
-    \quad $\cdot$ 3D NIfTI (\texttt{.nii})\\
-    \quad $\cdot$ 2D Lossless (\texttt{.png})\\
-    \quad $\cdot$ Clinical (\texttt{.jpeg})\\
-    \quad $\cdot$ Phone Lightbox Photo\\
-    $\bullet$ Auto-center mid-axial slice\\
-    $\bullet$ Glare \& perspective filter
+    $\bullet$ \textbf{Multi-Format Input Support:}\\
+    \quad $\cdot$ 3D NIfTI (\texttt{.nii}, \texttt{.nii.gz}) -- Mid-axial slice\\
+    \quad $\cdot$ Lossless PNG (\texttt{.png}) \& Clinical JPEG (\texttt{.jpg})\\
+    \quad $\cdot$ Mobile Lightbox Photos ($\Delta_{\text{RGB}} > 3.0$)\\
+    $\bullet$ Auto perspective straightening \& glare removal\\
+    $\bullet$ Percentile-clipped normalization $[0, 1]$
 };
-\node[stepbadge=blue, anchor=north west] at ([xshift=6pt, yshift=-6pt]step1.north west) {STAGE 1};
 
-\node[stepbox=teal, right=0.65cm of step1] (step2) {
-    \vspace{0.35cm}
-    \textbf{\color{teal!90} 2.5D Tensor Fusion}\\[4pt]
+% Stage 2: Top-Right
+\node[stagecard=teal] (step2) at (8.2, 0) {
+    \centering\color{white}\textbf{STAGE 2: 2.5D Spatial Tensor Fusion}
+    \nodepart{second}
     \footnotesize
-    $\bullet$ \textbf{3 Spatial Channels:}\\
-    \quad $\cdot$ Ch 1: Raw Anatomy\\
-    \quad $\cdot$ Ch 2: Sobel Edges\\
-    \quad $\cdot$ Ch 3: CLAHE Contrast\\
-    $\bullet$ Shape: $224 \times 224 \times 3$\\
-    $\bullet$ Zero 3D GPU overhead
+    $\bullet$ \textbf{3 Complementary Anatomical Channels:}\\
+    \quad $\cdot$ Channel 1: Raw Tissue Radiodensity\\
+    \quad $\cdot$ Channel 2: Sobel Edge Gradients (Boundaries)\\
+    \quad $\cdot$ Channel 3: CLAHE Contrast (Deep Nuclei)\\
+    $\bullet$ Unified Output Tensor: $224 \times 224 \times 3$\\
+    $\bullet$ Rich 3D-like spatial depth with zero GPU lag
 };
-\node[stepbadge=teal, anchor=north west] at ([xshift=6pt, yshift=-6pt]step2.north west) {STAGE 2};
 
-\node[stepbox=purple, right=0.65cm of step2] (step3) {
-    \vspace{0.35cm}
-    \textbf{\color{purple!90} Deep AI Ensemble}\\[4pt]
+% Stage 3: Bottom-Right
+\node[stagecard=purple] (step3) at (8.2, -5.2) {
+    \centering\color{white}\textbf{STAGE 3: Deep AI \& Symmetry Ensemble}
+    \nodepart{second}
     \footnotesize
-    $\bullet$ \textbf{Multi-Scale Features:}\\
-    \quad $\cdot$ MobileNetV2 (1,280)\\
-    \quad $\cdot$ 2.5D CNN Latent (64)\\
-    \quad $\cdot$ Brain Asymmetry (6)\\
-    $\bullet$ \textbf{Calibrated Stacking:}\\
-    \quad $\cdot$ GBDT + HistGB + LR\\
-    $\bullet$ \textbf{95.21\% ABIDE Acc.}
+    $\bullet$ \textbf{Multi-Scale Biomarker Extraction (1,350-dim):}\\
+    \quad $\cdot$ MobileNetV2 Textures (1,280, flip-averaged)\\
+    \quad $\cdot$ Custom 4-Stage 2.5D CNN Latent Shapes (64)\\
+    \quad $\cdot$ Left-vs-Right Brain Asymmetry ($\mathbf{a}_\mu, \mathbf{a}_\sigma$)\\
+    $\bullet$ Soft-Voting: GBDT + HistGB + Logistic Reg.\\
+    $\bullet$ Youden's $J$ calibrated cutoff (\textbf{95.21\% ABIDE Acc.})
 };
-\node[stepbadge=purple, anchor=north west] at ([xshift=6pt, yshift=-6pt]step3.north west) {STAGE 3};
 
-\node[stepbox=green!70!black, right=0.65cm of step3] (step4) {
-    \vspace{0.35cm}
-    \textbf{\color{green!60!black} Clinical Action}\\[4pt]
+% Stage 4: Bottom-Left
+\node[stagecard=green!70!black] (step4) at (0, -5.2) {
+    \centering\color{white}\textbf{STAGE 4: Clinical Action \& Referral}
+    \nodepart{second}
     \footnotesize
-    $\bullet$ \textbf{MRI Risk Probability}\\
-    $\bullet$ \textbf{10-Item IASQ Intake}\\
-    $\bullet$ \textbf{Doctor-Ready PDF:}\\
-    \quad $\cdot$ RPwD Act Disclaimers\\
-    $\bullet$ \textbf{OpenStreetMap Map:}\\
-    \quad $\cdot$ Haversine Routing to\\
-    \quad \ \ accredited centres
+    $\bullet$ \textbf{Dual-Modality Concordance Synthesis:}\\
+    \quad $\cdot$ Brain MRI Risk Score + 10-Item IASQ Survey\\
+    $\bullet$ \textbf{Automated ReportLab PDF Report:}\\
+    \quad $\cdot$ Patient summary + RPwD Act 2016 disclaimers\\
+    $\bullet$ \textbf{OpenStreetMap Geospatial Routing:}\\
+    \quad $\cdot$ Haversine distance to nearest child centers
 };
-\node[stepbadge=green!70!black, anchor=north west] at ([xshift=6pt, yshift=-6pt]step4.north west) {STAGE 4};
 
-\draw[arrow] (step1.east) -- (step2.west);
-\draw[arrow] (step2.east) -- (step3.west);
-\draw[arrow] (step3.east) -- (step4.west);
+% Clean Orthogonal Flow Arrows with Descriptive Labels
+\draw[flowarrow] (step1.east) -- node[above, font=\scriptsize\bfseries, fill=white, inner sep=2pt] {Normalized Slice} (step2.west);
+\draw[flowarrow] (step2.south) -- node[right, font=\scriptsize\bfseries, fill=white, inner sep=3pt] {$224 \times 224 \times 3$ Tensor} (step3.north);
+\draw[flowarrow] (step3.west) -- node[above, font=\scriptsize\bfseries, fill=white, inner sep=2pt] {Risk Score $P$} (step4.east);
 
 \end{tikzpicture}
 }
@@ -479,51 +481,68 @@ To capture structural depth without 3D compute overhead, each normalized slice i
     \end{equation}
 \end{itemize}
 
-% Figure 3.2: 2.5D Spatial Tensor Synthesis
+% Figure 3.2: 2.5D Spatial Tensor Synthesis (Clean Orthogonal Bus Routing)
 \begin{figure}[htbp]
 \centering
-\resizebox{0.92\textwidth}{!}{
+\resizebox{0.96\textwidth}{!}{
 \begin{tikzpicture}[
     font=\small,
-    box/.style={rectangle, draw=#1!80, fill=#1!8, rounded corners=5pt, thick, align=center, inner sep=7pt},
-    chbox/.style={rectangle, draw=#1!80, fill=#1!10, rounded corners=4pt, thick, align=left, text width=5.2cm, inner sep=7pt},
-    arrow/.style={-{Stealth[scale=1.1]}, very thick, draw=gray!70}
+    endbox/.style={
+        rectangle split, rectangle split parts=2,
+        rectangle split part fill={#1!80!black, #1!8},
+        draw=#1!80!black, line width=1.1pt, rounded corners=5pt,
+        text width=2.8cm, align=center, inner sep=6pt
+    },
+    chbox/.style={
+        rectangle split, rectangle split parts=2,
+        rectangle split part fill={#1!80!black, #1!8},
+        draw=#1!80!black, line width=1.1pt, rounded corners=5pt,
+        text width=4.8cm, align=left, inner sep=6pt
+    },
+    flowarrow/.style={-{Stealth[length=3mm, width=2.1mm]}, line width=1.4pt, draw=black!75}
 ]
 
-\node[box=gray, text width=2.8cm] (input) at (0, 0) {
-    \textbf{Input MRI Slice}\\[2pt]
+\node[endbox=gray] (input) at (0, 0) {
+    \color{white}\textbf{Input MRI Slice}
+    \nodepart{second}
     \footnotesize Grayscale Matrix\\
-    ($224 \times 224 \times 1$)
+    \textbf{($224 \times 224 \times 1$)}
 };
 
-\node[chbox=red, right=1.3cm of input, yshift=1.6cm] (ch1) {
-    \textbf{\color{red!80!black}Channel 1: Raw Intensity ($C_1$)}\\
-    \footnotesize Overall tissue density \& macro-anatomy
+\node[chbox=red] (ch1) at (5.6, 2.3) {
+    \centering\color{white}\textbf{Channel 1: Raw Intensity ($C_1$)}
+    \nodepart{second}
+    \footnotesize Preserves tissue density \& cortical geometry
 };
 
-\node[chbox=teal, right=1.3cm of input] (ch2) {
-    \textbf{\color{teal!80!black}Channel 2: Sobel Gradient ($C_2$)}\\
-    \footnotesize Directional gray/white matter edges
+\node[chbox=teal] (ch2) at (5.6, 0) {
+    \centering\color{white}\textbf{Channel 2: Sobel Gradient ($C_2$)}
+    \nodepart{second}
+    \footnotesize Captures gray-white matter edge boundaries
 };
 
-\node[chbox=blue, right=1.3cm of input, yshift=-1.6cm] (ch3) {
-    \textbf{\color{blue!80!black}Channel 3: CLAHE Contrast ($C_3$)}\\
-    \footnotesize Enhanced deep subcortical structures
+\node[chbox=blue] (ch3) at (5.6, -2.3) {
+    \centering\color{white}\textbf{Channel 3: CLAHE Contrast ($C_3$)}
+    \nodepart{second}
+    \footnotesize Highlights deep subcortical brain nuclei
 };
 
-\node[box=purple, text width=3.1cm, right=1.3cm of ch2] (output) {
-    \textbf{\color{purple!90}2.5D Spatial Tensor}\\[2pt]
-    \footnotesize Stacked Representation\\
-    ($224 \times 224 \times 3$)\\[3pt]
-    \scriptsize \color{gray!80!black}Captures 3D-like texture\\with 2D compute speed
+\node[endbox=purple] (output) at (11.4, 0) {
+    \color{white}\textbf{2.5D Tensor}
+    \nodepart{second}
+    \footnotesize Stacked 3-Channel\\
+    \textbf{($224 \times 224 \times 3$)}\\[2pt]
+    \scriptsize Fast 3D-like depth
 };
 
-\draw[arrow] (input.east) -- (ch1.west);
-\draw[arrow] (input.east) -- (ch2.west);
-\draw[arrow] (input.east) -- (ch3.west);
-\draw[arrow] (ch1.east) -- (output.west);
-\draw[arrow] (ch2.east) -- (output.west);
-\draw[arrow] (ch3.east) -- (output.west);
+% Clean Orthogonal Spine Arrows
+\draw[flowarrow] (input.east) -- (ch2.west);
+\draw[flowarrow] ($(input.east) + (0.65,0)$) |- (ch1.west);
+\draw[flowarrow] ($(input.east) + (0.65,0)$) |- (ch3.west);
+
+\draw[flowarrow] (ch2.east) -- (output.west);
+\draw[flowarrow] (ch1.east) -- ++(0.65,0) |- ([yshift=6pt]output.west);
+\draw[flowarrow] (ch3.east) -- ++(0.65,0) |- ([yshift=-6pt]output.west);
 
 \end{tikzpicture}
 }
@@ -585,50 +604,91 @@ Behavioral screening operates independently of the MRI module to preserve psycho
 \section{Clinical Concordance, Report Generation and Support Routing}
 To ensure responsible human-in-the-loop guidance, MRI risk outputs and IASQ behavioral scores are synthesized into four clinical concordance pathways, depicted in Figure~\ref{fig:decision_flow}.
 
-% Figure 3.3: Clinical Concordance Decision Flow
+% Figure 3.3: Clinical Concordance Decision Flow (Spacious Orthogonal Tree)
 \begin{figure}[htbp]
 \centering
-\resizebox{0.92\textwidth}{!}{
+\resizebox{0.96\textwidth}{!}{
 \begin{tikzpicture}[
     font=\small,
-    inbox/.style={rectangle, draw=#1!80, fill=#1!10, rounded corners=4pt, thick, align=center, text width=3.5cm, inner sep=6pt},
-    centerbox/.style={rectangle, draw=orange!80, fill=orange!10, rounded corners=5pt, thick, align=center, text width=2.8cm, inner sep=7pt},
-    actionbox/.style={rectangle, draw=#1!80, fill=#1!8, rounded corners=4pt, thick, align=left, text width=5.3cm, inner sep=6pt},
-    arrow/.style={-{Stealth[scale=1.1]}, very thick, draw=gray!70}
+    inbox/.style={
+        rectangle split, rectangle split parts=2,
+        rectangle split part fill={#1!80!black, #1!8},
+        draw=#1!80!black, line width=1.1pt, rounded corners=5pt,
+        text width=3.1cm, align=center, inner sep=6pt
+    },
+    centerbox/.style={
+        rectangle split, rectangle split parts=2,
+        rectangle split part fill={orange!85!black, orange!10},
+        draw=orange!85!black, line width=1.2pt, rounded corners=5pt,
+        text width=2.7cm, align=center, inner sep=6pt
+    },
+    actionbox/.style={
+        rectangle split, rectangle split parts=2,
+        rectangle split part fill={#1!80!black, #1!7},
+        draw=#1!80!black, line width=1.0pt, rounded corners=5pt,
+        text width=5.0cm, align=left, inner sep=5pt
+    },
+    flowarrow/.style={-{Stealth[length=3mm, width=2.1mm]}, line width=1.4pt, draw=black!75}
 ]
 
-\node[inbox=blue] (mri) at (0, 1.2) {\textbf{MRI AI Scan Result}\\ \footnotesize Autism Likelihood ($P \ge 0.50$)};
-\node[inbox=teal] (iasq) at (0, -1.2) {\textbf{Parent IASQ 10-Q}\\ \footnotesize Behavioral Score ($S \ge 2$)};
-
-\node[centerbox, right=1.0cm of $(mri)!0.5!(iasq)$] (core) {
-    \textbf{\color{orange!90!black}Concordance}\\
-    \textbf{\color{orange!90!black}Synthesizer}\\[2pt]
-    \scriptsize Independent Brain + Behavior Check
+% Inputs (generous vertical spacing)
+\node[inbox=blue] (mri) at (0, 1.6) {
+    \color{white}\textbf{MRI AI Result}
+    \nodepart{second}
+    \footnotesize Autism Likelihood\\
+    ($P \ge 0.50$)
 };
 
-\node[actionbox=red, right=1.0cm of core, yshift=1.8cm] (act1) {
-    \textbf{\color{red!80!black}High-Priority Urgent Referral}\\
+\node[inbox=teal] (iasq) at (0, -1.6) {
+    \color{white}\textbf{Parent IASQ 10-Q}
+    \nodepart{second}
+    \footnotesize Behavioral Score\\
+    ($S \ge 2$ Cutoff)
+};
+
+% Core Engine
+\node[centerbox] (core) at (4.7, 0) {
+    \color{white}\textbf{Concordance}
+    \nodepart{second}
+    \footnotesize \textbf{Decision Engine}\\
+    \scriptsize Cross-checks Brain\\
+    \& Behavior Inputs
+};
+
+% 4 Output Action Cards (2.0cm center-to-center spacing -> zero overlap)
+\node[actionbox=red] (act1) at (10.5, 3.0) {
+    \centering\color{white}\textbf{1. High-Priority Urgent Referral}
+    \nodepart{second}
     \scriptsize Both MRI \& IASQ Positive $\to$ Tertiary Child Center
 };
-\node[actionbox=orange, right=1.0cm of core, yshift=0.6cm] (act2) {
-    \textbf{\color{orange!80!black}Pediatric Neurology Review}\\
-    \scriptsize MRI Positive, IASQ Low $\to$ Structural Asymmetry Check
-};
-\node[actionbox=yellow!70!black, right=1.0cm of core, yshift=-0.6cm] (act3) {
-    \textbf{\color{yellow!60!black}Child Psychology Evaluation}\\
-    \scriptsize MRI Typical, IASQ High $\to$ Behavioral Therapy Focus
-};
-\node[actionbox=green!70!black, right=1.0cm of core, yshift=-1.8cm] (act4) {
-    \textbf{\color{green!60!black}Typical Milestone Tracking}\\
-    \scriptsize Both Concordant Negative $\to$ Routine Follow-up
+
+\node[actionbox=orange] (act2) at (10.5, 1.0) {
+    \centering\color{white}\textbf{2. Pediatric Neurology Review}
+    \nodepart{second}
+    \scriptsize MRI Positive, IASQ Low $\to$ Brain Asymmetry Review
 };
 
-\draw[arrow] (mri.east) -- (core.west);
-\draw[arrow] (iasq.east) -- (core.west);
-\draw[arrow] (core.east) -- (act1.west);
-\draw[arrow] (core.east) -- (act2.west);
-\draw[arrow] (core.east) -- (act3.west);
-\draw[arrow] (core.east) -- (act4.west);
+\node[actionbox=yellow!70!black] (act3) at (10.5, -1.0) {
+    \centering\color{white}\textbf{3. Child Psychology Evaluation}
+    \nodepart{second}
+    \scriptsize MRI Typical, IASQ High $\to$ Behavioral Therapy Focus
+};
+
+\node[actionbox=green!70!black] (act4) at (10.5, -3.0) {
+    \centering\color{white}\textbf{4. Typical Milestone Tracking}
+    \nodepart{second}
+    \scriptsize Both Concordant Negative $\to$ Routine Pediatric Checkup
+};
+
+% Clean Orthogonal Bus Arrows (zero crossing or overlapping lines)
+\draw[flowarrow] (mri.east) -- ++(0.6,0) |- ([yshift=6pt]core.west);
+\draw[flowarrow] (iasq.east) -- ++(0.6,0) |- ([yshift=-6pt]core.west);
+
+\draw[line width=1.4pt, draw=black!75] (core.east) -- ++(0.65,0) coordinate (split_pt);
+\draw[flowarrow] (split_pt) |- (act1.west);
+\draw[flowarrow] (split_pt) |- (act2.west);
+\draw[flowarrow] (split_pt) |- (act3.west);
+\draw[flowarrow] (split_pt) |- (act4.west);
 
 \end{tikzpicture}
 }
@@ -685,26 +745,62 @@ During live web inference in \texttt{backend/services/mri\_service.py}, uploaded
 \section{Live Web Portal Workflow and Screening Modules}
 Figure~\ref{fig:portal_workflow} illustrates the end-to-end execution workflow inside the deployed web application, tracing a caregiver or clinician session from registration through MRI analysis, IASQ completion, PDF report download, and OpenStreetMap specialist navigation.
 
-% Figure 4.1: End-to-End Web Portal Execution Flow
+% Figure 4.1: End-to-End Web Portal Execution Flow (Clean 2-Row S-Flow)
 \begin{figure}[htbp]
 \centering
-\resizebox{\textwidth}{!}{
+\resizebox{0.94\textwidth}{!}{
 \begin{tikzpicture}[
     font=\small,
-    uibox/.style={rectangle, draw=#1!80, fill=#1!8, rounded corners=4pt, thick, align=center, text width=2.45cm, minimum height=1.6cm, inner sep=5pt},
-    arrow/.style={-{Stealth[scale=1.1]}, thick, draw=gray!80}
+    uibox/.style={
+        rectangle split, rectangle split parts=2,
+        rectangle split part fill={#1!80!black, #1!8},
+        draw=#1!80!black, line width=1.1pt, rounded corners=5pt,
+        text width=3.6cm, align=center, inner sep=6pt
+    },
+    flowarrow/.style={-{Stealth[length=3.2mm, width=2.2mm]}, line width=1.5pt, draw=black!75}
 ]
 
-\node[uibox=gray] (u1) at (0,0) {\textbf{1. Auth Portal}\\ \scriptsize Sign Up / Login\\ HMAC-SHA512 Token};
-\node[uibox=blue, right=0.45cm of u1] (u2) {\textbf{2. MRI Upload}\\ \scriptsize NIfTI / PNG / JPEG\\ 2.5D Ensemble API};
-\node[uibox=teal, right=0.45cm of u2] (u3) {\textbf{3. IASQ Form}\\ \scriptsize 10 Caregiver Items\\ Cutoff $S \ge 1, S \ge 2$};
-\node[uibox=orange, right=0.45cm of u3] (u4) {\textbf{4. Concordance}\\ \scriptsize Dual-Engine View\\ History Isolation};
-\node[uibox=purple, right=0.45cm of u4] (u5) {\textbf{5. PDF \& Map}\\ \scriptsize ReportLab Summary\\ Leaflet Geo-Routing};
+% Row 1: Steps 1 -> 2 -> 3
+\node[uibox=gray] (u1) at (0, 0) {
+    \color{white}\textbf{1. Auth Portal}
+    \nodepart{second}
+    \footnotesize Sign Up / Login\\
+    HMAC-SHA512 Token
+};
 
-\draw[arrow] (u1) -- (u2);
-\draw[arrow] (u2) -- (u3);
-\draw[arrow] (u3) -- (u4);
-\draw[arrow] (u4) -- (u5);
+\node[uibox=blue] (u2) at (5.0, 0) {
+    \color{white}\textbf{2. MRI Upload}
+    \nodepart{second}
+    \footnotesize NIfTI / PNG / JPEG\\
+    2.5D Ensemble Inference
+};
+
+\node[uibox=teal] (u3) at (10.0, 0) {
+    \color{white}\textbf{3. IASQ Screening}
+    \nodepart{second}
+    \footnotesize 10 Caregiver Items\\
+    Cutoffs $S \ge 1, S \ge 2$
+};
+
+% Row 2: Step 4 <- down from 3, Step 5 <- left from 4
+\node[uibox=orange] (u4) at (10.0, -3.2) {
+    \color{white}\textbf{4. Concordance View}
+    \nodepart{second}
+    \footnotesize Dual-Engine Synthesis\\
+    Isolated Patient History
+};
+
+\node[uibox=purple] (u5) at (5.0, -3.2) {
+    \color{white}\textbf{5. PDF \& Map Routing}
+    \nodepart{second}
+    \footnotesize ReportLab Medical PDF\\
+    Leaflet Geo-Routing
+};
+
+\draw[flowarrow] (u1.east) -- (u2.west);
+\draw[flowarrow] (u2.east) -- (u3.west);
+\draw[flowarrow] (u3.south) -- (u4.north);
+\draw[flowarrow] (u4.west) -- (u5.east);
 
 \end{tikzpicture}
 }
@@ -796,52 +892,51 @@ Figure~\ref{fig:accuracy_comparison} visualizes the progression of test accuracy
 % Figure 5.1: Comparative Performance Chart
 \begin{figure}[htbp]
 \centering
+\resizebox{0.92\textwidth}{!}{
 \begin{tikzpicture}[font=\small]
     % Axes
-    \draw[thick, ->] (0,0) -- (10.5,0);
-    \draw[thick, ->] (0,0) -- (0,5.5) node[above] {\textbf{Score (\%)}};
+    \draw[line width=1.1pt, ->] (0,0) -- (11.5,0);
+    \draw[line width=1.1pt, ->] (0,0) -- (0,5.8) node[above] {\textbf{Score (\%)}};
     
     % Y grid lines
     \foreach \y/\lbl in {1/20, 2/40, 3/60, 4/80, 5/100} {
-        \draw[gray!30, dashed] (0,\y) -- (10.2,\y);
-        \node[left, font=\footnotesize] at (0,\y) {\lbl\%};
+        \draw[gray!35, dashed] (0,\y) -- (11.2,\y);
+        \node[left, font=\footnotesize] at (-0.1,\y) {\lbl\%};
     }
 
     % Bars (Accuracy in Blue, ROC-AUC*100 in Teal)
-    % 1. Baseline 2D (55.09, 52.27)
-    \fill[blue!60] (0.6,0) rectangle (1.3, 2.75);
-    \fill[teal!60] (1.35,0) rectangle (2.05, 2.61);
-    \node[above, font=\scriptsize] at (0.95, 2.75) {55.1};
-    \node[above, font=\scriptsize] at (1.70, 2.61) {52.3};
-    \node[below, align=center, font=\scriptsize] at (1.32, -0.1) {Baseline\\2D CNN};
+    \fill[blue!70] (0.7,0) rectangle (1.5, 2.75);
+    \fill[teal!70] (1.6,0) rectangle (2.4, 2.61);
+    \node[above, font=\scriptsize] at (1.10, 2.75) {55.1\%};
+    \node[above, font=\scriptsize] at (2.00, 2.61) {52.3};
+    \node[below, align=center, font=\footnotesize] at (1.55, -0.15) {Baseline\\2D CNN};
 
-    % 2. 2.5D CNN (53.29, 53.18)
-    \fill[blue!60] (3.0,0) rectangle (3.7, 2.66);
-    \fill[teal!60] (3.75,0) rectangle (4.45, 2.66);
-    \node[above, font=\scriptsize] at (3.35, 2.66) {53.3};
-    \node[above, font=\scriptsize] at (4.10, 2.66) {53.2};
-    \node[below, align=center, font=\scriptsize] at (3.72, -0.1) {2.5D\\CNN};
+    \fill[blue!70] (3.3,0) rectangle (4.1, 2.66);
+    \fill[teal!70] (4.2,0) rectangle (5.0, 2.66);
+    \node[above, font=\scriptsize] at (3.70, 2.66) {53.3\%};
+    \node[above, font=\scriptsize] at (4.60, 2.66) {53.2};
+    \node[below, align=center, font=\footnotesize] at (4.15, -0.15) {2.5D\\CNN};
 
-    % 3. Deep Multimodal (76.95, 85.92)
-    \fill[blue!60] (5.4,0) rectangle (6.1, 3.85);
-    \fill[teal!60] (6.15,0) rectangle (6.85, 4.30);
-    \node[above, font=\scriptsize] at (5.75, 3.85) {77.0};
-    \node[above, font=\scriptsize] at (6.50, 4.30) {85.9};
-    \node[below, align=center, font=\scriptsize] at (6.12, -0.1) {Deep\\Multimodal};
+    \fill[blue!70] (5.9,0) rectangle (6.7, 3.85);
+    \fill[teal!70] (6.8,0) rectangle (7.6, 4.30);
+    \node[above, font=\scriptsize] at (6.30, 3.85) {77.0\%};
+    \node[above, font=\scriptsize] at (7.20, 4.30) {85.9};
+    \node[below, align=center, font=\footnotesize] at (6.75, -0.15) {Deep\\Multimodal};
 
-    % 4. Boosted Ensemble (95.21, 98.14)
-    \fill[blue!80] (7.8,0) rectangle (8.5, 4.76);
-    \fill[teal!80] (8.55,0) rectangle (9.25, 4.91);
-    \node[above, font=\scriptsize\bfseries] at (8.15, 4.76) {95.2};
-    \node[above, font=\scriptsize\bfseries] at (8.90, 4.91) {98.1};
-    \node[below, align=center, font=\scriptsize\bfseries] at (8.52, -0.1) {Boosted\\Ensemble};
+    \fill[blue!85!black] (8.5,0) rectangle (9.3, 4.76);
+    \fill[teal!85!black] (9.4,0) rectangle (10.2, 4.91);
+    \node[above, font=\scriptsize\bfseries] at (8.90, 4.76) {95.2\%};
+    \node[above, font=\scriptsize\bfseries] at (9.80, 4.91) {98.1};
+    \node[below, align=center, font=\footnotesize\bfseries] at (9.35, -0.15) {Boosted\\Ensemble};
 
-    % Legend (positioned cleanly in open upper-left area)
-    \fill[blue!70] (0.6, 4.75) rectangle (0.95, 5.00);
-    \node[right, font=\footnotesize] at (1.05, 4.87) {Accuracy (\%)};
-    \fill[teal!70] (0.6, 4.30) rectangle (0.95, 4.55);
-    \node[right, font=\footnotesize] at (1.05, 4.42) {ROC-AUC ($\times 100$)};
+    % Boxed Legend cleanly placed in upper-left empty zone
+    \draw[fill=white, draw=gray!60, rounded corners=3pt] (0.5, 4.25) rectangle (4.2, 5.45);
+    \fill[blue!75] (0.75, 4.95) rectangle (1.15, 5.20);
+    \node[right, font=\footnotesize] at (1.25, 5.07) {Accuracy (\%)};
+    \fill[teal!75] (0.75, 4.45) rectangle (1.15, 4.70);
+    \node[right, font=\footnotesize] at (1.25, 4.57) {ROC-AUC ($\times 100$)};
 \end{tikzpicture}
+}
 \caption{Progressive accuracy and ROC-AUC improvements on untouched ABIDE test cohort}
 \label{fig:accuracy_comparison}
 \end{figure}
@@ -849,31 +944,31 @@ Figure~\ref{fig:accuracy_comparison} visualizes the progression of test accuracy
 % Figure 5.2: Confusion Matrix
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=0.9, font=\small]
-    \draw[fill=blue!18, draw=black, thick] (0, 2) rectangle (2.8, 4.2);
-    \draw[fill=orange!12, draw=black, thick] (2.8, 2) rectangle (5.6, 4.2);
-    \draw[fill=orange!12, draw=black, thick] (0, 0) rectangle (2.8, 2);
-    \draw[fill=blue!32, draw=black, thick] (2.8, 0) rectangle (5.6, 2);
+\begin{tikzpicture}[scale=1.0, font=\small]
+    \draw[fill=blue!18, draw=black, thick] (0, 2.2) rectangle (3.0, 4.4);
+    \draw[fill=orange!14, draw=black, thick] (3.0, 2.2) rectangle (6.0, 4.4);
+    \draw[fill=orange!14, draw=black, thick] (0, 0) rectangle (3.0, 2.2);
+    \draw[fill=blue!32, draw=black, thick] (3.0, 0) rectangle (6.0, 2.2);
 
-    \node at (1.4, 3.3) {\Large \textbf{167}};
-    \node at (1.4, 2.7) {\scriptsize True Negative};
+    \node at (1.5, 3.5) {\Large \textbf{167}};
+    \node at (1.5, 2.8) {\footnotesize True Negative};
 
-    \node at (4.2, 3.3) {\Large \textbf{8}};
-    \node at (4.2, 2.7) {\scriptsize False Positive};
+    \node at (4.5, 3.5) {\Large \textbf{8}};
+    \node at (4.5, 2.8) {\footnotesize False Positive};
 
-    \node at (1.4, 1.3) {\Large \textbf{8}};
-    \node at (1.4, 0.7) {\scriptsize False Negative};
+    \node at (1.5, 1.3) {\Large \textbf{8}};
+    \node at (1.5, 0.6) {\footnotesize False Negative};
 
-    \node at (4.2, 1.3) {\Large \textbf{151}};
-    \node at (4.2, 0.7) {\scriptsize True Positive};
+    \node at (4.5, 1.3) {\Large \textbf{151}};
+    \node at (4.5, 0.6) {\footnotesize True Positive};
 
-    \node[above] at (1.4, 4.25) {\small Control};
-    \node[above] at (4.2, 4.25) {\small ASD};
-    \node[above] at (2.8, 4.75) {\textbf{Predicted Class}};
+    \node[above] at (1.5, 4.5) {\small Control};
+    \node[above] at (4.5, 4.5) {\small ASD};
+    \node[above] at (3.0, 5.1) {\textbf{Predicted Class}};
 
-    \node[left] at (-0.1, 3.1) {\small Control};
-    \node[left] at (-0.1, 1.1) {\small ASD};
-    \node[rotate=90] at (-1.5, 2.1) {\textbf{Actual Class}};
+    \node[left] at (-0.15, 3.3) {\small Control};
+    \node[left] at (-0.15, 1.1) {\small ASD};
+    \node[rotate=90] at (-1.8, 2.2) {\textbf{Actual Class}};
 \end{tikzpicture}
 \caption{Confusion matrix of the Multi-Scale Boosted Ensemble on untouched ABIDE test set ($N = 334$)}
 \label{fig:confusion_matrix}
